@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR code maker · WayIn</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { display: block; max-width: 34rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  select { font: inherit; height: var(--tap); padding: 0 .6rem; border: 2px solid var(--ink); border-radius: var(--r); background: var(--paper); color: var(--ink); width: 100%; }
+  #sheet { margin-top: 1.5rem; padding: 1.5rem; border: 2px solid var(--ink); border-radius: var(--r); text-align: center; }
+  #code svg { width: min(100%, 18rem); height: auto; stroke: none; fill: var(--ink); }
+  #sheet h2 { font-size: 1.5rem; letter-spacing: 0; text-transform: none; color: var(--ink); margin: 0 0 .2rem; }
+  .brand { font-weight: 800; font-size: 1.1rem; letter-spacing: .02em; margin-bottom: .6rem; }
+  #link { font-size: .8rem; word-break: break-all; color: var(--ink-2); margin-top: .8rem; }
+  @media print { form, #print, h1, .lede { display: none !important; } #sheet { border: 0; } }
+</style>
+</head>
+<body>
+<h1>QR code maker</h1>
+<p class="lede">Make a code for a banner. Whoever scans it starts a test session at that spot.</p>
+<form id="f">
+  <div class="field"><label for="b">Building</label><select id="b"></select></div>
+  <div class="field"><label for="spot">Spot: a room number, or pick an entrance</label>
+    <input id="spot" list="spots" autocomplete="off" placeholder="e.g. 2416"><datalist id="spots"></datalist></div>
+  <div class="field"><label for="name">Banner name (shown in the results)</label><input id="name" maxlength="60" placeholder="e.g. E7 atrium, north doors"></div>
+  <p id="msg" class="msg" role="alert"></p>
+  <button class="btn wide">Make the code</button>
+</form>
+<div id="sheet" hidden>
+  <p class="brand">WayIn</p>
+  <h2>Lost? Scan to find your way.</h2>
+  <p id="where" class="lede"></p>
+  <div id="code"></div>
+  <p id="link"></p>
+</div>
+<p><button id="print" class="btn ghost wide" type="button" hidden style="margin-top:1rem">Print this code</button></p>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const campus = await (await fetch("data/campus.json")).json();
+const ready = campus.features.map((f) => f.properties).filter((p) => p.routable).sort((a, b) => a.code.localeCompare(b.code));
+$("b").replaceChildren(...ready.map((p) => new Option(`${p.code} ${p.name}`, p.code)));
+let pkg;
+async function load() {
+  pkg = await (await fetch(`data/${$("b").value}/building.json`)).json();
+  const rooms = pkg.floors.flatMap((fl) => (fl.rooms || []).filter((r) => r.kind === "room").map((r) => r.n));
+  $("spots").replaceChildren(...pkg.entrances.map((e) => new Option("Entrance: " + e.name)), ...rooms.map((n) => new Option(n)));
+}
+$("b").onchange = load;
+await load();
+$("f").onsubmit = (ev) => {
+  ev.preventDefault();
+  const spot = $("spot").value.trim(), name = $("name").value.trim() || `${pkg.code} ${spot}`;
+  const q = new URLSearchParams({ b: pkg.code });
+  const ent = pkg.entrances.find((e) => "Entrance: " + e.name === spot);
+  const room = pkg.floors.some((fl) => (fl.rooms || []).some((r) => r.kind === "room" && r.n === spot.toUpperCase()));
+  if (ent) q.set("at", `${ent.f},${Math.round(ent.x)},${Math.round(ent.y)}`);
+  else if (room) q.set("from", spot.toUpperCase());
+  else return ($("msg").textContent = `“${spot}” is not a room or entrance in ${pkg.name}. Pick one from the list.`);
+  $("msg").textContent = "";
+  q.set("qr", name);
+  const url = `${location.origin}/?${q}`;
+  const code = qrcode(0, "M"); code.addData(url); code.make();
+  $("code").innerHTML = code.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
+  $("code").firstElementChild.setAttribute("role", "img");
+  $("code").firstElementChild.setAttribute("aria-label", "QR code for " + name);
+  $("where").textContent = `${pkg.name} · ${ent ? ent.name : "Room " + spot.toUpperCase()}`;
+  $("link").textContent = url;
+  $("sheet").hidden = $("print").hidden = false;
+};
+$("print").onclick = () => print();
+</script>
+</body>
+</html>

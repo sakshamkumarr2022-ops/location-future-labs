@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WayIn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="vendor/maplibre-gl.css">
+<link rel="preload" as="script" href="vendor/maplibre-gl.js">
+<script>
+window.__WAYIN_T0 = performance.now();
+(function () {
+  var q = new URLSearchParams(location.search);
+  var b = q.get("b");
+  var at = q.get("at");
+  var f = at ? (at.split(",")[0] || "").trim() : "";
+  window.__qrPreload = null;
+  if (!b) return;
+  var bUrl = "data/" + encodeURIComponent(b) + "/building.json";
+  var pre = { b: b, f: f, t0: window.__WAYIN_T0 };
+  pre.buildingPromise = fetch(bUrl).then(function (r) {
+    pre.buildingMs = Math.round(performance.now() - pre.t0);
+    console.log("[WAYin timing] building.json: " + pre.buildingMs + " ms");
+    return r.ok ? r.json() : null;
+  }).catch(function () { return null; });
+  if (f) {
+    var gUrl = "data/" + encodeURIComponent(b) + "/grid-" + encodeURIComponent(f) + ".rle";
+    var iUrl = "data/" + encodeURIComponent(b) + "/" + encodeURIComponent(f) + ".png";
+    pre.gridPromise = fetch(gUrl).then(function (r) {
+      pre.gridFetchMs = Math.round(performance.now() - pre.t0);
+      console.log("[WAYin timing] grid-" + f + ".rle fetched: " + pre.gridFetchMs + " ms");
+      return r.ok ? r.arrayBuffer() : null;
+    }).catch(function () { return null; });
+    pre.imagePromise = new Promise(function (resolve) {
+      var img = new Image();
+      img.onload = function () {
+        pre.imageMs = Math.round(performance.now() - pre.t0);
+        console.log("[WAYin timing] floor PNG loaded: " + pre.imageMs + " ms");
+        resolve(true);
+      };
+      img.onerror = function () { resolve(false); };
+      img.src = iUrl;
+    });
+    if (typeof Worker !== "undefined") {
+      try { pre.worker = new Worker("./grid-worker.js"); } catch (e) {}
+    }
+  }
+  window.__qrPreload = pre;
+})();
+</script>
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css?v=6">
+<style>
+  body.in-start { grid-template: minmax(0, 1fr) / minmax(0, 1fr) !important; }
+  body.in-start #mapwrap { display: none !important; }
+  body.in-start #panel {
+    grid-area: 1 / 1 !important;
+    max-height: none !important;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    border: 0 !important;
+  }
+</style>
+</head>
+<body>
+<div id="qr-loading" hidden aria-live="polite">
+  <div class="qrl-card">
+    <div class="brand-logo qrl-logo">
+      <img class="brand-logo-img" alt="WAYin" hidden>
+      <span class="brand-wordmark"><span class="wm-way">WAY</span><span class="wm-in">in</span></span>
+    </div>
+    <div class="qrl-spinner" aria-hidden="true"></div>
+    <p id="qrl-text" class="qrl-text">Finding where you are…</p>
+    <button id="qrl-retry" class="btn" type="button" hidden onclick="location.reload()">Tap to retry</button>
+  </div>
+</div>
+<script>if (window.__qrPreload) document.getElementById("qr-loading").hidden = false;</script>
+<a class="skip" href="#panel">Skip to directions</a>
+
+<div id="mapwrap">
+  <div id="map" aria-label="Map. All directions are also given as text in the panel."></div>
+  <button id="map-loading" type="button" hidden aria-live="polite">
+    <span class="ml-spin" aria-hidden="true"></span>
+    <span id="map-loading-text">Loading map…</span>
+  </button>
+
+  <!-- Floating Top Bar (Unified Search + From/To Route Box + Building/Floor chips + Google-Maps-style Turn Banner) -->
+  <div id="topbar" hidden>
+    <div id="searchwrap">
+      <form id="rform" autocomplete="off">
+        <!-- Origin Row (shown when expanded) -->
+        <div id="origin-row" class="gm-route-row gm-origin-row" hidden>
+          <span class="gm-dot-origin" aria-hidden="true"></span>
+          <div class="input-ac-wrap">
+            <label class="sr" for="from">Starting location</label>
+            <input id="from" autocomplete="off" placeholder="Start: Type room or choose option below" inputmode="text" enterkeyhint="next">
+            <div id="from-suggestions" class="field-sug" hidden><ul id="from-sug-list" role="listbox"></ul></div>
+          </div>
+          <button id="pin" class="gm-inline-chip" type="button" aria-pressed="false" hidden>Tap map</button>
+          <button id="route-collapse" class="gm-collapse-btn" type="button" aria-label="Close directions box" title="Collapse">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" stroke="#5F6368" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <!-- Destination / Unified Search Bar -->
+        <div id="searchbox">
+          <svg class="search-mag gm-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="#1A73E8" stroke-width="2.2"/><path d="M16.5 16.5L21 21" stroke="#1A73E8" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <span class="gm-pin-dest" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 0112 0c0 4.7-6 10-6 10z" fill="#1A73E8" stroke="none"/><circle cx="12" cy="11" r="2.5" fill="#FFFFFF" stroke="none"/></svg>
+          </span>
+          <label class="sr" for="to">Where to?</label>
+          <input id="to" type="search" autocomplete="off" placeholder="Where to? Room, washroom, exit…" enterkeyhint="go" aria-label="Search destination room or place">
+          <button id="searchclear" type="button" aria-label="Clear destination" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" stroke="#5F6368" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+          <button class="gm-chat-btn openchat" type="button" aria-label="Ask in words" title="Tell us in words">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.4 8.4 0 01-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.4 8.4 0 013.8-.9h.5a8.5 8.5 0 018 8v.5z" fill="none" stroke="#1A73E8" stroke-width="2"/></svg>
+          </button>
+        </div>
+
+        <!-- Expanded Route Options (Nearest chips + Step-free + Go button) -->
+        <div id="route-extras" class="gm-route-extras" hidden>
+          <div class="chips gm-chips" role="group" aria-label="Quick destinations">
+            <button type="button" class="chip" data-nearest="washroom">Washroom</button>
+            <button type="button" class="chip" data-nearest="elevator">Elevator</button>
+            <button type="button" class="chip" data-nearest="exit">Exit</button>
+            <label class="gm-stepfree-pill"><input id="stepfree" type="checkbox"><span>Step-free</span></label>
+          </div>
+          <div id="wctype" class="chips gm-chips" role="group" aria-label="Which bathroom" hidden>
+            <button type="button" class="chip" data-wc="W" aria-pressed="false">Female (Women's)</button>
+            <button type="button" class="chip" data-wc="M" aria-pressed="false">Male (Men's)</button>
+            <button type="button" class="chip" data-wc="N" aria-pressed="false">All-gender</button>
+            <button type="button" class="chip" data-wc="" aria-pressed="true">Any</button>
+          </div>
+          <p id="rmsg" class="msg gm-rmsg" role="alert"></p>
+          <div class="gm-go-row">
+            <button id="go-route-btn" class="btn gm-go-btn" type="submit">Start route</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Dropdown panel (Quick finds / Recent / Autocomplete Suggestions) -->
+      <div id="searchpanel" hidden>
+        <div id="quickfinds">
+          <div id="qf-washroom-picker" class="qf-wc-picker" hidden>
+            <div class="qf-wc-head">
+              <span class="qf-wc-title">Which bathroom do you need?</span>
+              <button id="qf-wc-back" class="gm-inline-chip" type="button">← Back</button>
+            </div>
+            <div class="qf-wc-grid">
+              <button type="button" class="qf-wc-btn" data-qfwc="W">
+                <span class="qf-wc-badge" style="background:#FCE7F3;color:#BE185D">W</span>
+                <span>Female (Women's)</span>
+              </button>
+              <button type="button" class="qf-wc-btn" data-qfwc="M">
+                <span class="qf-wc-badge" style="background:#DBEAFE;color:#1D4ED8">M</span>
+                <span>Male (Men's)</span>
+              </button>
+              <button type="button" class="qf-wc-btn" data-qfwc="N">
+                <span class="qf-wc-badge" style="background:#E6F4EA;color:#1E8E3E">A</span>
+                <span>All-gender / Single-use</span>
+              </button>
+              <button type="button" class="qf-wc-btn" data-qfwc="">
+                <span class="qf-wc-badge" style="background:#F1F3F4;color:#374151">★</span>
+                <span>Any closest washroom</span>
+              </button>
+            </div>
+          </div>
+          <div id="qf-main-explore">
+            <div class="qf-label">Explore building</div>
+            <div id="qf-grid" class="qf-grid"></div>
+            <div id="recent-wrap" hidden>
+              <div class="qf-label recent-label">Recently searched</div>
+              <ul id="recent-list" class="recent-list"></ul>
+            </div>
+          </div>
+          <div class="qf-wordmark">
+            <div class="brand-logo brand-sm">
+              <img class="brand-logo-img" alt="WAYin" hidden>
+              <span class="brand-wordmark"><span class="wm-way">WAY</span><span class="wm-in">in</span></span>
+            </div>
+          </div>
+        </div>
+        <div id="suggestions" hidden>
+          <ul id="sug-list" role="listbox"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Building + Floor Chips -->
+    <div id="chips-row">
+      <button id="bldgchip" type="button" aria-label="Change building"></button>
+      <div id="floorchip" role="status" aria-live="polite"></div>
+    </div>
+
+    <!-- Google-Maps-style Active Turn-by-Turn Navigation Banner -->
+    <div id="nav-card" hidden>
+      <div id="sign" class="gm-turn-banner" role="status" aria-live="polite">
+        <span id="signicon" class="gm-turn-icon" aria-hidden="true"></span>
+        <div class="sign-main">
+          <p id="signtext" tabindex="-1"></p>
+          <div class="gm-turn-meta">
+            <span id="count" class="step-count" aria-hidden="true"></span>
+            <span id="nav-dest-title" class="gm-turn-dest"></span>
+          </div>
+        </div>
+      </div>
+      <div class="gm-nav-subbar">
+        <button id="prev" class="gm-step-btn" type="button">‹ Prev</button>
+        <button id="steps-toggle" class="gm-step-btn" type="button" aria-expanded="false" aria-controls="steps">Steps</button>
+        <button id="next" class="gm-step-btn gm-step-next" type="button">Next ›</button>
+      </div>
+      <ol id="steps" hidden></ol>
+    </div>
+  </div>
+
+  <div id="floors" role="group" aria-label="Floor" hidden></div>
+  <p id="pinhint" role="status" hidden>Tap the plan where you are standing</p>
+
+  <!-- Change Building Pill -->
+  <button id="changebldg" type="button" aria-label="Change building" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V5a2 2 0 012-2h10a2 2 0 012 2v16M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1" fill="none" stroke="#1A73E8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Buildings</span>
+  </button>
+
+  <!-- Waze-style Live Issue Verification Card -->
+  <div id="waze-card" class="waze-card" role="dialog" aria-label="Reported issue details" hidden>
+    <div class="waze-head">
+      <span id="waze-badge" class="waze-badge" aria-hidden="true"></span>
+      <div class="waze-meta">
+        <div id="waze-title" class="waze-title"></div>
+        <div id="waze-sub" class="waze-sub"></div>
+      </div>
+      <button id="waze-close" class="pdr-icon-btn" type="button" aria-label="Close issue card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p id="waze-desc" class="waze-desc" hidden></p>
+    <div id="waze-verify-row" class="waze-verify">
+      <span class="waze-prompt">Still there?</span>
+      <div class="waze-btns">
+        <button id="waze-yes" class="waze-btn yes" type="button">👍 Still there</button>
+        <button id="waze-no" class="waze-btn no" type="button">✕ Not there</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Single Unified My Location Button (auto-uses GPS + Motion; tap to re-center) -->
+  <button id="gps-locate-btn" type="button" aria-label="Center on my location" title="My location">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.4" fill="#1A73E8" stroke="none"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="#1A73E8" stroke-width="2.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22" stroke="#1A73E8" stroke-width="2.2" stroke-linecap="round"/></svg>
+  </button>
+
+  <!-- Floating Report Issue Pill -->
+  <button id="report-issue-btn" type="button" aria-label="Report an issue">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 0h11l-2 4 2 4H5" fill="none" stroke="#D93025" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Report</span>
+  </button>
+</div>
+
+<main id="panel" tabindex="-1">
+  <!-- Campus Map -->
+  <section id="v-campus">
+    <div class="campus-brand">
+      <div class="brand-logo brand-lg">
+        <img class="brand-logo-img" alt="WAYin" hidden>
+        <span class="brand-wordmark"><span class="wm-way">WAY</span><span class="wm-in">in</span></span>
+      </div>
+    </div>
+    <h1>Which building are you in?</h1>
+    <p class="lede">Tap it on the map, or pick it here.</p>
+    <div id="bldg-inline-host">
+      <form id="bform">
+        <label class="sr" for="bsearch">Search buildings by name or code</label>
+        <input id="bsearch" type="search" autocomplete="off" placeholder="Search, e.g. E7 or Mathematics" enterkeyhint="go">
+      </form>
+      <p id="bmsg" class="msg" role="status"></p>
+      <ul id="pickready" class="picks" aria-label="Buildings with directions"></ul>
+      <details id="pickmore">
+        <summary id="pickcount">All other buildings</summary>
+        <ul id="pickrest" class="picks" aria-label="Buildings with floor plans only"></ul>
+      </details>
+    </div>
+    <div class="row wrap">
+      <button class="btn ghost openchat" type="button">Tell us in words</button>
+      <button id="demo" class="btn ghost" type="button">Try the demo route</button>
+    </div>
+  </section>
+
+  <!-- Start Location: Standalone First Screen (shown BEFORE the floor plan map) -->
+  <section id="v-start" hidden>
+    <header class="start-screen-topbar">
+      <button id="start-back" class="icon" type="button" aria-label="Back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"/></svg>
+      </button>
+      <span id="start-sheet-bldg" class="start-sheet-bldg"></span>
+      <button id="start-skip-map" class="gm-inline-chip start-skip-btn" type="button">View map</button>
+    </header>
+
+    <div class="start-screen-body">
+      <div class="start-sheet-titles">
+        <h1 id="start-sheet-title" class="start-sheet-title" tabindex="-1">Where are you starting from?</h1>
+        <p id="start-sheet-sub" class="start-sheet-sub">Enter a room number or choose how to set your spot.</p>
+      </div>
+
+      <div class="start-room-box">
+        <label class="sr" for="start-room-input">Starting room number</label>
+        <div class="start-room-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="#1A73E8" stroke-width="2.2"/><path d="M16.5 16.5L21 21" stroke="#1A73E8" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <input id="start-room-input" type="search" autocomplete="off" placeholder="Type a room number, e.g. 2416" enterkeyhint="go">
+        </div>
+        <ul id="start-room-list" class="start-room-list" role="listbox" hidden></ul>
+      </div>
+
+      <div class="start-divider"><span>or choose an option</span></div>
+
+      <div class="start-opt-list">
+        <button id="start-opt-pin" class="start-opt-btn" type="button">
+          <span class="start-opt-icon" style="background:#E8F0FE;color:#1A73E8" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 0112 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.3"/></svg>
+          </span>
+          <span class="start-opt-copy">
+            <span class="start-opt-name">Tap on the map</span>
+            <span class="start-opt-desc">Open the floor plan and tap where you're standing</span>
+          </span>
+          <span class="start-opt-arrow" aria-hidden="true">›</span>
+        </button>
+
+        <div id="start-opt-gps-wrap" class="start-opt-card">
+          <button id="start-opt-gps" class="start-opt-btn" type="button" aria-expanded="false" aria-controls="start-gps-drawer">
+            <span class="start-opt-icon" style="background:#E6F4EA;color:#1E8E3E" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22"/></svg>
+            </span>
+            <span class="start-opt-copy">
+              <span class="start-opt-name">Use GPS + floor number</span>
+              <span class="start-opt-desc">Locate automatically with GPS and pick your floor</span>
+            </span>
+            <span class="start-opt-arrow" aria-hidden="true">›</span>
+          </button>
+          <div id="start-gps-drawer" class="start-gps-drawer" hidden>
+            <div class="start-gps-label">Which floor are you on?</div>
+            <div id="start-gps-floors" class="start-gps-floors" role="group" aria-label="Choose your floor number"></div>
+            <p id="start-gps-msg" class="start-gps-msg" role="status" hidden></p>
+            <button id="start-gps-go" class="btn gm-go-btn start-gps-go" type="button">Use GPS on Floor 1</button>
+          </div>
+        </div>
+
+        <button id="start-opt-chat" class="start-opt-btn" type="button">
+          <span class="start-opt-icon" style="background:#F3E8FD;color:#8430CE" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.4 8.4 0 01-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.4 8.4 0 013.8-.9h.5a8.5 8.5 0 018 8v.5z"/></svg>
+          </span>
+          <span class="start-opt-copy">
+            <span class="start-opt-name">Chat to say where to go</span>
+            <span class="start-opt-desc">Tell us in words, e.g. “I'm near 2416 going to 5338”</span>
+          </span>
+          <span class="start-opt-arrow" aria-hidden="true">›</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Building: Compact header bar (Start & Destination live in the unified top search bar) -->
+  <section id="v-building" hidden>
+    <header class="bar bldg-compact-bar">
+      <button id="back" class="icon" type="button" aria-label="Back to campus map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"/></svg></button>
+      <h1 id="bname" tabindex="-1"></h1>
+      <button id="start-options-btn" class="gm-inline-chip start-reopen-pill" type="button" hidden>Set start</button>
+    </header>
+    <p id="testnote" class="note" hidden><b>You scanned a WayIn code.</b> Your starting point is set—search where you want to go above.</p>
+    <p id="viewonly" class="note" hidden>Floor plans only. Directions are not available for this building yet.</p>
+  </section>
+
+  <!-- Route: Google-Maps-style bottom ETA & Exit bar -->
+  <section id="v-route" hidden>
+    <div class="gm-bottom-eta">
+      <div class="gm-eta-copy">
+        <p id="summary" class="gm-eta-text"></p>
+      </div>
+      <div class="gm-eta-actions">
+        <button id="end" class="btn ghost sm" type="button">Edit</button>
+        <button id="end-nav" class="end-pill" type="button" aria-label="End navigation"><span class="end-x" aria-hidden="true">✕</span> Exit</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Test Session: rating -->
+  <section id="v-rate" hidden>
+    <h1 id="ratetitle" tabindex="-1">How was finding your way?</h1>
+    <form id="rateform">
+      <fieldset class="stars">
+        <legend>Your rating</legend>
+        <label><input type="radio" name="rating" value="1"><span>1</span><i>star, poor</i></label>
+        <label><input type="radio" name="rating" value="2"><span>2</span><i>stars</i></label>
+        <label><input type="radio" name="rating" value="3"><span>3</span><i>stars</i></label>
+        <label><input type="radio" name="rating" value="4"><span>4</span><i>stars</i></label>
+        <label><input type="radio" name="rating" value="5"><span>5</span><i>stars, excellent</i></label>
+      </fieldset>
+      <div class="field">
+        <label for="ratecomment">Anything to tell us? (optional)</label>
+        <textarea id="ratecomment" maxlength="500" rows="3" placeholder="What worked, what was confusing"></textarea>
+      </div>
+      <p class="lede">We keep your rating with the route and its start and finish times. Nothing identifies you.</p>
+      <p id="ratemsg" class="msg" role="alert"></p>
+      <button class="btn wide">Send rating</button>
+    </form>
+    <div id="ratethanks" hidden>
+      <p class="lede">Thank you. Your rating was sent.</p>
+      <button id="rateagain" class="btn wide" type="button">Plan another route</button>
+    </div>
+  </section>
+
+  <!-- Chat -->
+  <section id="v-chat" hidden>
+    <header class="bar">
+      <button id="chatback" class="icon" type="button" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"/></svg></button>
+      <h1>Tell us in words</h1>
+    </header>
+    <ol id="log" role="log" aria-live="polite" aria-label="Conversation"></ol>
+    <form id="chatform" class="row">
+      <label class="sr" for="chatinput">Your message</label>
+      <input id="chatinput" autocomplete="off" placeholder="I'm at 2416 and need 5338" enterkeyhint="send">
+      <button class="btn">Send</button>
+    </form>
+  </section>
+
+  <footer id="panel-footer" aria-label="Support">
+    <button id="help-btn" class="panel-link-btn" type="button">Help</button>
+  </footer>
+</main>
+
+<!-- Building Selector Sheet / Dropdown -->
+<div id="bldg-modal" class="bldg-modal" hidden>
+  <div class="bldg-sheet" role="dialog" aria-modal="true" aria-labelledby="bldg-sheet-title">
+    <div class="bldg-sheet-head">
+      <h2 id="bldg-sheet-title">Choose a building</h2>
+      <button id="bldg-sheet-close" class="sup-close" type="button" aria-label="Close building selector"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div id="bldg-modal-host"></div>
+  </div>
+</div>
+
+<script type="module" src="app.js?v=8"></script>
+</body>
+</html>

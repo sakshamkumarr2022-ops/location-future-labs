@@ -1,0 +1,297 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Route planner tests</title>
+<pre id="out">running…</pre>
+<script type="module">
+import { loadBuilding, findRoom, planRoute, snap, floorOf } from "./route.js";
+import { interpretLocal } from "./chat.js";
+import { StepDetector, HeadingTracker, GpsPdrFuser, stepDeltaInPlan, advancePositionOnFloor, initPdr } from "./pdr.js";
+import { REPORT_CATEGORIES, REPORT_CATEGORY_META, POI_REQUIRED_CATS } from "./report.js";
+
+// Fixture: Building A with two Floors (a corridor and two rooms each) joined by a stair at the
+// left end and an elevator at the right end; Building B with one Floor, joined to A by a Link.
+// '#' wall, '.' walkable.
+const rows = (s) => s.trim().split("\n").map((r) => r.trim());
+const grid = (s) => { const r = rows(s); return { w: r[0].length, h: r.length, grid: btoa(r.join("").replace(/#/g, "\0").replace(/\./g, "\x05")) }; };
+const A1 = `
+####################
+#....#........#....#
+#....#........#....#
+#.##################
+#..................#
+#..................#
+####################`;
+const room = (n, x, y, kind = "room") => ({ n, kind, label: n, x, y, sx: x, sy: y });
+const mk = (code, floors, connectors, links, entrances = []) => loadBuilding({ code, name: "Building " + code, routable: true, geo: { metresPerPt: 1 }, floors, connectors, links, entrances });
+const fixture = () => ({
+  A: mk("A", [
+    { id: "1", name: "Floor 1", ...grid(A1), rooms: [room("101", 2, 1), room("W", 17, 5, "washroom")] },
+    { id: "2", name: "Floor 2", ...grid(A1), rooms: [room("201", 2, 1), room("202", 17, 5)] },
+    { id: "3", name: "Floor 3", missing: true },
+  ], [
+    { kind: "stair", name: "Stair A", stops: [{ f: "1", x: 1, y: 5 }, { f: "2", x: 1, y: 5 }] },
+    { kind: "elevator", name: "the elevator", stops: [{ f: "1", x: 18, y: 4 }, { f: "2", x: 18, y: 4 }] },
+  ], [{ id: "ab", f: "1", x: 18, y: 5, to: "B", name: "the bridge" }], [{ f: "1", x: 10, y: 5, name: "the main entrance" }]),
+  B: mk("B", [{ id: "1", name: "Floor 1", ...grid(A1), rooms: [room("B101", 2, 1)] }], [], [{ id: "ab", f: "1", x: 1, y: 4, to: "A", name: "the bridge" }]),
+});
+
+const out = [], B = fixture();
+let failed = 0;
+const test = (name, fn) => { try { fn(); out.push("ok   " + name); } catch (e) { failed++; out.push("FAIL " + name + "\n     " + e.message); } };
+const assert = (c, m) => { if (!c) throw new Error(m); };
+const R = (code, n) => findRoom(B[code], n);
+const text = (r) => r.instructions.map((i) => i.text).join(" | ");
+
+test("finds a Room ignoring case and spacing", () => { assert(R("B", " b 101 ").f === "1"); assert(R("A", "999") === null); });
+test("same Floor: Route ends at the Destination", () => {
+  const r = planRoute(B, R("A", "101"), { ...R("A", "101"), x: 17, y: 5, label: "the far end" });
+  assert(r.ok && r.legs.length === 1, "one leg"); const p = r.legs[0].points.at(-1); assert(p[0] === 17 && p[1] === 5, "ends at destination");
+  assert(/is here/.test(text(r)), text(r));
+});
+test("across Floors: takes the stair when it is closer", () => {
+  const r = planRoute(B, R("A", "101"), R("A", "201"));
+  assert(r.ok && r.legs.length === 2, "two legs"); assert(/Take Stair A up to Floor 2/.test(text(r)), text(r));
+});
+test("Step-free: forces the elevator, never a stair", () => {
+  const r = planRoute(B, R("A", "101"), R("A", "201"), { stepFree: true });
+  assert(r.ok, r.reason); assert(/elevator up to Floor 2/.test(text(r)) && !/Stair/.test(text(r)), text(r));
+});
+test("Step-free with no elevator: reports why", () => {
+  const C = fixture(); C.A.connectors.pop();
+  const r = planRoute(C, findRoom(C.A, "101"), findRoom(C.A, "201"), { stepFree: true });
+  assert(!r.ok && /step-free/i.test(r.reason), r.reason);
+});
+test("nearest washroom resolves from the Start", () => {
+  const r = planRoute(B, R("A", "201"), { nearest: "washroom" });
+  assert(r.ok && r.dest.f === "1", "washroom is on Floor 1");
+});
+test("nearest washroom of a chosen type skips the others", () => {
+  const C = fixture(); C.A.floors[1].rooms.push({ n: "M", kind: "washroom", label: "Men's washroom", x: 17, y: 5, sx: 17, sy: 5 });
+  const any = planRoute(C, findRoom(C.A, "201"), { nearest: "washroom" }), men = planRoute(C, findRoom(C.A, "201"), { nearest: "washroom", type: "M" });
+  assert(men.ok && men.dest.f === "2" && /Men/.test(men.dest.label), JSON.stringify(men.dest)); assert(any.ok);
+  const none = planRoute(C, findRoom(C.A, "201"), { nearest: "washroom", type: "N" }); assert(!none.ok && /all-gender/i.test(none.reason), none.reason);
+});
+test("nearest exit uses an Entrance", () => { const r = planRoute(B, R("A", "101"), { nearest: "exit" }); assert(r.ok && /main entrance is here/i.test(text(r)), text(r)); });
+test("Pin Start: a tap in a wall snaps to walkable space", () => {
+  const p = snap(floorOf(B.A, "1"), 5, 2); assert(p && B.A.floors[0].cells[p.y * 20 + p.x], "snapped");
+  const r = planRoute(B, { b: "A", f: "1", ...p, label: "your pin" }, R("A", "202")); assert(r.ok && /Start at your pin/.test(text(r)), text(r));
+});
+test("cross-Building: goes over the Link and names it", () => {
+  const r = planRoute(B, R("A", "201"), R("B", "B101"));
+  assert(r.ok, r.reason); assert(/the bridge/.test(text(r)) && /Cross into Building B/.test(text(r)), text(r));
+  const s = planRoute(B, R("A", "201"), R("B", "B101"), { stepFree: true }); assert(s.ok && !/Stair/.test(text(s)), "step-free holds across the Link");
+});
+test("a Floor with no plan is never used", () => { const r = planRoute(B, R("A", "101"), R("A", "202")); assert(r.legs.every((l) => l.f !== "3")); });
+test("no Start gives a reason", () => { assert(!planRoute(B, null, R("A", "101")).ok); });
+
+const said = (...texts) => interpretLocal(texts.map((t) => typeof t === "string" ? { role: "user", text: t } : t), ["E5", "E7"]);
+test("Chat: a clear request gives Start and Destination", () => {
+  const r = said("I'm at 2416 and I need to get to E5 2004"); assert(r.start === "2416" && r.dest === "2004" && r.destBuilding === "E5", JSON.stringify(r));
+});
+test("Chat: an unclear request leaves the missing part empty, then fills it from the answer", () => {
+  let r = said("where is room 5338? I use a wheelchair"); assert(r.dest === "5338" && r.start === null && r.stepFree === true, JSON.stringify(r));
+  r = said("where is room 5338?", { role: "assistant", text: "Where are you now?", asked: "start" }, "2416"); assert(r.start === "2416" && r.dest === "5338", JSON.stringify(r));
+});
+test("Chat: nearest washroom", () => { const r = said("I'm near 2416, where's the closest bathroom"); assert(r.start === "2416" && r.nearest === "washroom", JSON.stringify(r)); });
+test("Chat: 'outside room X' is a Start, not a request for an exit", () => {
+  const r = said("where is the nearest washroom?", { role: "assistant", text: "Where are you now?", asked: "start" }, "I'm outside room 3416");
+  assert(r.start === "3416" && r.nearest === "washroom", JSON.stringify(r));
+});
+test("Chat: washroom type is understood", () => {
+  assert(said("I'm at 2416, nearest women's washroom please").washroomType === "W"); assert(said("at 2416, where is the men's bathroom").washroomType === "M");
+  assert(said("at 2416, is there a gender neutral washroom").washroomType === "N"); assert(said("at 2416, nearest washroom").washroomType === null);
+});
+test("Chat: an off-campus request is declined", () => { assert(said("how do I get to the airport").outOfScope === true); });
+
+// --- Pedestrian Dead Reckoning (PDR) tests ---
+test("PDR StepDetector: counts steady footsteps and ignores hand jitter", () => {
+  const det = new StepDetector();
+  let t = 0;
+  // 1 second of low-amplitude hand tremor (0.25 m/s^2 at 8 Hz): 0 steps
+  for (let i = 0; i < 60; i++, t += 16.7) {
+    det.update(0, 0, 9.81 + 0.25 * Math.sin(2 * Math.PI * 8 * (t / 1000)), t);
+  }
+  assert(det.steps === 0, `expected 0 steps on jitter, got ${det.steps}`);
+
+  // 10 realistic walking steps at 1.9 Hz (period ~526 ms, +/- 2.2 m/s^2 dynamic swing)
+  const stepPeriod = 526;
+  for (let i = 0; i < Math.round((10 * stepPeriod) / 16.7); i++, t += 16.7) {
+    const phase = (2 * Math.PI * (t % stepPeriod)) / stepPeriod;
+    det.update(0, 6.9, 6.9 + 2.4 * Math.sin(phase), t);
+  }
+  assert(det.steps >= 9 && det.steps <= 10, `expected 9-10 steps, got ${det.steps}`);
+});
+
+test("PDR StepDetector: refractory window prevents double-counting one movement", () => {
+  const det = new StepDetector();
+  let t = 0;
+  det.update(0, 0, 9.81, t);
+  // Two rapid oscillations within 220 ms (heel-strike + toe-off bounce of a single step)
+  for (let i = 0; i < 28; i++, t += 16) {
+    const wave = 2.6 * Math.sin((2 * Math.PI * (t % 200)) / 200);
+    det.update(0, 0, 9.81 + wave, t);
+  }
+  assert(det.steps <= 1, `expected at most 1 step in 440 ms window, got ${det.steps}`);
+});
+
+test("PDR HeadingTracker: integrates 3D gyro turns, rejects still drift, and gates magnetic spikes", () => {
+  const h = new HeadingTracker({ defaultHeadingDeg: 62.3 });
+  h.updateOrientation({ webkitCompassHeading: 60, webkitCompassAccuracy: 12, beta: 45, gamma: 0 }, 0);
+  assert(Math.abs(h.getHeading() - 60) < 1, `initial compass heading ${h.getHeading()}`);
+
+  // Turn 90 deg clockwise over 1 s while tilted 45 deg in portrait (beta=45, gamma=0 -> uy=sin45, uz=cos45)
+  // Clockwise turn around world vertical has omega_y = -90*sin45, omega_z = -90*cos45 -> rawYawRateCw = +90 deg/s
+  const s45 = Math.SQRT1_2;
+  for (let t = 0; t <= 1000; t += 20) {
+    h.updateGyro(-90 * s45, 0, -90 * s45, t, 1.2);
+  }
+  assert(Math.abs(h.getHeading() - 150) < 4, `expected ~150 deg after 90 deg CW turn, got ${h.getHeading()}`);
+
+  // Sudden 80 deg indoor magnetic spike with zero gyro rotation should be gated out
+  h.updateOrientation({ webkitCompassHeading: 230, webkitCompassAccuracy: 15, beta: 45, gamma: 0 }, 1050);
+  assert(h.magneticAnomaly === true && Math.abs(h.getHeading() - 150) < 5, `spike leaked: ${h.getHeading()}`);
+});
+
+test("PDR coordinate conversion & wall collision: stays in corridor and never crosses walls", () => {
+  const pkg = B.A; // geo.metresPerPt = 1, bearing = 0 (plan-up = North 0 deg, plan-right = East 90 deg)
+  const fl = floorOf(pkg, "1");
+  // Heading 90 deg (East -> +x along corridor row y=5)
+  const dEast = stepDeltaInPlan(pkg, 90, 1.0);
+  assert(Math.abs(dEast.dx - 1) < 1e-6 && Math.abs(dEast.dy) < 1e-6, JSON.stringify(dEast));
+
+  // Walk into top wall from (10, 4) heading North (0 deg -> dy = -3 into wall row y=3): must stop before wall!
+  const dNorth = stepDeltaInPlan(pkg, 0, 3.0);
+  const blockedMove = advancePositionOnFloor(pkg, fl, { x: 10, y: 4 }, dNorth.dx, dNorth.dy);
+  assert(fl.cells[Math.round(blockedMove.y) * fl.w + Math.round(blockedMove.x)] > 0, "never enters a wall cell");
+  assert(Math.round(blockedMove.y) >= 4 && blockedMove.y > 3.6, `stopped clear of wall row y=3, got y=${blockedMove.y}`);
+
+  // Angled step into corridor wall (heading 70 deg: mostly East + slight North into wall y=3) slides East along corridor!
+  const dAngled = stepDeltaInPlan(pkg, 70, 3.0);
+  const slidMove = advancePositionOnFloor(pkg, fl, { x: 8, y: 4 }, dAngled.dx, dAngled.dy);
+  assert(slidMove.x > 9.5 && fl.cells[Math.round(slidMove.y) * fl.w + Math.round(slidMove.x)] > 0, `expected corridor slide, got ${JSON.stringify(slidMove)}`);
+});
+
+test("GPS + PDR Kalman fusion: weights by uncertainty, snaps out of walls, and gates coarse/off-site fixes", () => {
+  const pkg = B.A; // 20x7 grid, metresPerPt = 1
+  const fl = floorOf(pkg, "1");
+  const fuser = new GpsPdrFuser();
+
+  // 1. Just scanned QR code at (2, 5): sigma = 1.5 m. Coarse 18 m indoor GPS at (15, 5) barely nudges position (< 2%)
+  fuser.setAnchor("qr");
+  const keepQr = fuser.fuseGps({ pkg, fl, pos: { x: 2, y: 5 }, gx: 15, gy: 5, accuracyM: 18, nowMs: 1000 });
+  assert(keepQr.accepted && keepQr.weight < 0.02 && Math.abs(keepQr.x - 2) < 0.3, JSON.stringify(keepQr));
+
+  // 2. Walk many steps so PDR uncertainty grows, then receive a crisp 3 m GPS fix near (14, 3 wall -> snaps to walkable y=4)
+  for (let i = 0; i < 80; i++) fuser.onStep(1.2, true);
+  const snapGps = fuser.fuseGps({ pkg, fl, pos: { x: 6, y: 5 }, gx: 14, gy: 3, accuracyM: 3, nowMs: 40000 });
+  assert(snapGps.accepted && snapGps.weight > 0.7 && snapGps.x > 11, JSON.stringify(snapGps));
+  assert(fl.cells[Math.round(snapGps.y) * fl.w + Math.round(snapGps.x)] > 0, "blended GPS+PDR stays walkable");
+
+  // 3. Rejects coarse 65 m cell-tower fix and far off-building fix
+  const coarse = fuser.fuseGps({ pkg, fl, pos: { x: 12, y: 4 }, gx: 3, gy: 5, accuracyM: 65, nowMs: 42000 });
+  assert(!coarse.accepted && coarse.reason === "low-accuracy", JSON.stringify(coarse));
+  const offsite = fuser.fuseGps({ pkg, fl, pos: { x: 12, y: 4 }, gx: 500, gy: 500, accuracyM: 6, nowMs: 44000 });
+  assert(!offsite.accepted && offsite.reason === "outside-building", JSON.stringify(offsite));
+});
+
+// --- Report Categories & Waze-style Hazard Routing tests ---
+test("Report categories: Building & Facilities is first and contains Inaccessible route", () => {
+  assert(REPORT_CATEGORIES[0].group === "building_facilities", `expected building_facilities first, got ${REPORT_CATEGORIES[0].group}`);
+  assert(REPORT_CATEGORIES[1].group === "map_navigation", `expected map_navigation second, got ${REPORT_CATEGORIES[1].group}`);
+  assert(REPORT_CATEGORIES[0].items.some((i) => i.id === "inaccessible_route"), "inaccessible_route in building_facilities");
+  assert(!REPORT_CATEGORIES[1].items.some((i) => i.id === "inaccessible_route"), "inaccessible_route removed from map_navigation");
+  assert(REPORT_CATEGORY_META.inaccessible_route.group === "building_facilities", "meta group matches");
+  assert(REPORT_CATEGORY_META.elevator_stair_issue.label === "Elevator/stairs issue", `got ${REPORT_CATEGORY_META.elevator_stair_issue.label}`);
+  assert(REPORT_CATEGORY_META.washroom_issue.label === "Washroom issue", `got ${REPORT_CATEGORY_META.washroom_issue.label}`);
+  assert(POI_REQUIRED_CATS.has("elevator_stair_issue") && POI_REQUIRED_CATS.has("washroom_issue"), "elevator/stairs and washroom require existing POI selection");
+});
+
+test("Hazard routing: blocked stairwell detours via alternate connector (elevator)", () => {
+  // Without hazard: 101 -> 201 takes Stair A at (1, 5)
+  const normal = planRoute(B, R("A", "101"), R("A", "201"));
+  assert(normal.ok && /Stair A/.test(text(normal)), text(normal));
+
+  // Report inaccessible_route / elevator_stair_issue at Stair A (1, 5) on Floor 1: detours via elevator!
+  const detour = planRoute(B, R("A", "101"), R("A", "201"), {
+    hazards: [{ building_id: "A", floor_id: "1", coord_x: 1, coord_y: 5, category: "inaccessible_route", blocks_navigation: true }],
+  });
+  assert(detour.ok && /elevator/.test(text(detour)) && !/Stair A/.test(text(detour)), text(detour));
+});
+
+test("Hazard routing: corridor obstacle detours around parallel hallway", () => {
+  const LOOP = `
+####################
+#..................#
+#.################.#
+#.################.#
+#..................#
+####################`;
+  const L = {
+    L: mk("L", [{ id: "1", name: "Floor 1", ...grid(LOOP), rooms: [room("L1", 2, 1), room("L2", 17, 1)] }], [], []),
+  };
+  // Direct route from L1 (2,1) to L2 (17,1) uses top corridor y=1
+  const direct = planRoute(L, findRoom(L.L, "L1"), findRoom(L.L, "L2"));
+  assert(direct.ok && direct.legs[0].points.every(([, y]) => y <= 2), JSON.stringify(direct.legs[0].points));
+
+  // Blocking report at (10, 1) on top corridor forces route around bottom corridor y=4
+  const around = planRoute(L, findRoom(L.L, "L1"), findRoom(L.L, "L2"), {
+    hazards: [{ building_id: "L", floor_id: "1", coord_x: 10, coord_y: 1, category: "inaccessible_route", blocks_navigation: true }],
+  });
+  assert(around.ok && around.legs[0].points.some(([, y]) => y >= 4), JSON.stringify(around.legs[0].points));
+});
+
+test("Hazard routing: nearest washroom skips reported washroom_issue when an open washroom exists", () => {
+  const C = fixture();
+  // Floor 1 has washroom at (17, 5); add a second washroom on Floor 2 at (17, 5)
+  C.A.floors[1].rooms.push({ n: "W", kind: "washroom", label: "Women's washroom", x: 17, y: 5, sx: 17, sy: 5 });
+  // From 101 on Floor 1, Floor 1 washroom is closest normally:
+  const normal = planRoute(C, findRoom(C.A, "101"), { nearest: "washroom" });
+  assert(normal.ok && normal.dest.f === "1", JSON.stringify(normal.dest));
+  // With washroom_issue reported on Floor 1 at (17, 5), routes to Floor 2 washroom instead:
+  const skipped = planRoute(C, findRoom(C.A, "101"), { nearest: "washroom" }, {
+    hazards: [{ building_id: "A", floor_id: "1", coord_x: 17, coord_y: 5, category: "washroom_issue", blocks_navigation: false }],
+  });
+  assert(skipped.ok && skipped.dest.f === "2", JSON.stringify(skipped.dest));
+});
+
+test("Female vs Male bathroom selection routes to the requested gender washroom", () => {
+  const C = fixture();
+  // Floor 1 already has W at (17, 5); add M on Floor 2 at (17, 5)
+  C.A.floors[1].rooms.push({ n: "M", kind: "washroom", label: "Men's washroom", x: 17, y: 5, sx: 17, sy: 5 });
+  const femaleRoute = planRoute(C, findRoom(C.A, "201"), { nearest: "washroom", type: "W" });
+  const maleRoute = planRoute(C, findRoom(C.A, "101"), { nearest: "washroom", type: "M" });
+  assert(femaleRoute.ok && femaleRoute.dest.f === "1", JSON.stringify(femaleRoute.dest));
+  assert(maleRoute.ok && maleRoute.dest.f === "2", JSON.stringify(maleRoute.dest));
+  assert(said("I'm at 2416 and want a female bathroom").washroomType === "W");
+  assert(said("I'm at 2416 and want a male bathroom").washroomType === "M");
+});
+
+test("User arrow syncs live with route steps across turns, floors, and buildings", () => {
+  const C = fixture();
+  const r = planRoute(C, findRoom(C.A, "201"), findRoom(C.B, "B101"));
+  assert(r.ok && r.instructions.length >= 3, "cross-building route planned");
+  const mockState = { b: "A", f: "2", buildings: C, route: r, step: 0, start: findRoom(C.A, "201") };
+  let updates = 0;
+  const ctrl = initPdr({
+    getAppState: () => mockState,
+    toPlan: () => [0, 0],
+    onVisualUpdate: () => { updates++; },
+  });
+  // Step through every instruction (Floor 2 -> Stair/Lift -> Floor 1 -> Bridge -> Building B)
+  for (let i = 0; i < r.instructions.length; i++) {
+    const ins = r.instructions[i];
+    mockState.b = ins.b;
+    mockState.f = ins.f;
+    mockState.step = i;
+    ctrl.syncToRouteStep({ b: ins.b, f: ins.f, x: ins.at[0], y: ins.at[1], headingDeg: (i * 45) % 360, trail: [ins.at] });
+    const st = ctrl.getState();
+    assert(st.pos && st.pos.b === ins.b && st.pos.f === String(ins.f), `step ${i} building/floor synced`);
+    assert(Math.hypot(st.pos.x - ins.at[0], st.pos.y - ins.at[1]) <= 2, `step ${i} position matched`);
+    assert(Math.abs(st.heading - ((i * 45) % 360)) < 1e-3, `step ${i} heading aligned`);
+  }
+  assert(updates >= r.instructions.length, "onVisualUpdate fired on every step");
+});
+
+document.title = failed ? `${failed} FAILED` : "all passed";
+document.getElementById("out").textContent = out.join("\n") + `\n\n${failed ? failed + " failed" : "all " + out.length + " passed"}`;
+</script>
