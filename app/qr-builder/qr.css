@@ -1,0 +1,1024 @@
+/* Make the hidden attribute always win over display rules (fixes the passcode gate not closing) */
+[hidden] { display: none !important; }
+
+/* WAYin QR Builder Stylesheet - matching WAYin design language */
+:root {
+  --blue: #1A73E8;
+  --blue-hover: #1557b0;
+  --blue-soft: #E8F0FE;
+  --ink: #202124;
+  --ink-secondary: #5F6368;
+  --bg: #F8F9FA;
+  --surface: #FFFFFF;
+  --border: #DADCE0;
+  --shadow: 0 2px 10px rgba(60, 64, 67, 0.28);
+  --shadow-sm: 0 1px 4px rgba(60, 64, 67, 0.16);
+  --radius-card: 28px;
+  --radius-pill: 26px;
+  --radius-sm: 14px;
+  --font: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font);
+  background-color: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* Typography & Wordmark */
+.brand {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  user-select: none;
+}
+.brand-dark { color: #202124; }
+.brand-blue { color: #1A73E8; }
+
+.builder-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  background-color: var(--blue-soft);
+  color: var(--blue);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+}
+
+/* App Header */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 2rem;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.08);
+}
+.header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.header-desc {
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+  font-weight: 500;
+}
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Layout Grid */
+.main-layout {
+  max-width: 1360px;
+  margin: 1.75rem auto;
+  padding: 0 1.5rem 3rem;
+  display: grid;
+  grid-template-columns: 1.2fr 0.95fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+  }
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+  }
+  .header-right {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+/* Cards */
+.builder-card {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+.card-header h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-weight: 800;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.step-desc {
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+  font-weight: 500;
+}
+
+/* Form Inputs & Pills */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.field-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.pill-input {
+  width: 100%;
+  height: 50px;
+  padding: 0 1.25rem;
+  font-family: var(--font);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+  background-color: #FFFFFF;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-pill);
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.pill-input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(26, 115, 232, 0.18);
+}
+
+.pill-select {
+  width: 100%;
+  height: 50px;
+  padding: 0 1.25rem;
+  font-family: var(--font);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+  background-color: #FFFFFF;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-pill);
+  outline: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pill-select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(26, 115, 232, 0.18);
+}
+
+.pill-select-sm {
+  height: 38px;
+  padding: 0 1rem;
+  font-family: var(--font);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+  background-color: #FFFFFF;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-pill);
+  outline: none;
+  cursor: pointer;
+}
+
+.search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 1rem;
+  width: 20px;
+  height: 20px;
+  fill: var(--blue);
+  pointer-events: none;
+}
+
+.search-wrap .pill-input {
+  padding-left: 2.85rem;
+}
+
+/* Buttons */
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 50px;
+  padding: 0 1.5rem;
+  font-family: var(--font);
+  font-size: 0.95rem;
+  font-weight: 700;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+  transition: all 0.18s ease;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.pill-btn.primary {
+  background-color: var(--blue);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(26, 115, 232, 0.3);
+}
+
+.pill-btn.primary:hover:not(:disabled) {
+  background-color: var(--blue-hover);
+  box-shadow: 0 4px 12px rgba(26, 115, 232, 0.4);
+}
+
+.pill-btn.secondary {
+  background-color: #FFFFFF;
+  color: var(--ink);
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.pill-btn.secondary:hover:not(:disabled) {
+  background-color: var(--blue-soft);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.pill-btn.sm {
+  height: 38px;
+  padding: 0 1rem;
+  font-size: 0.85rem;
+}
+
+.pill-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.chip-btn {
+  font-family: var(--font);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.chip-btn:hover {
+  background: var(--blue-soft);
+  color: var(--blue);
+  border-color: var(--blue);
+}
+
+/* Floor Buttons: 44px circles */
+.floor-button-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.floor-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background-color: #F1F3F4;
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 800;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.floor-btn:hover:not(:disabled) {
+  background-color: var(--blue-soft);
+  border-color: var(--blue);
+  color: var(--blue);
+  transform: translateY(-1px);
+}
+
+.floor-btn.active {
+  background-color: var(--blue);
+  color: #FFFFFF;
+  border-color: var(--blue);
+  box-shadow: 0 2px 8px rgba(26, 115, 232, 0.4);
+}
+
+.floor-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  background-color: #E8EAED;
+}
+
+/* Floor Plan Interactive Canvas / Viewport */
+.spot-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.85rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.spot-quick-pick {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.plan-viewport {
+  position: relative;
+  width: 100%;
+  min-height: 380px;
+  max-height: 520px;
+  overflow: auto;
+  border: 2px dashed var(--border);
+  border-radius: 20px;
+  background-color: #F1F3F4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+}
+
+.plan-canvas-wrap {
+  position: relative;
+  display: inline-block;
+  user-select: none;
+}
+
+.plan-img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  cursor: crosshair;
+}
+
+/* Draggable Blue Pin */
+.plan-pin {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  cursor: grab;
+  z-index: 10;
+  pointer-events: auto;
+  user-select: none;
+}
+.plan-pin:active {
+  cursor: grabbing;
+}
+
+.pin-marker {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pin-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--blue);
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  position: relative;
+  z-index: 2;
+}
+
+.pin-pulse {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: rgba(26, 115, 232, 0.35);
+  animation: pulse-ring 1.8s infinite ease-out;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.6); opacity: 1; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+.pin-label-tag {
+  position: absolute;
+  bottom: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--ink);
+  color: #FFFFFF;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+.plan-placeholder {
+  padding: 2rem;
+  text-align: center;
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+.spot-status-bar {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Label & Suggestions */
+.input-with-counter {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.char-counter {
+  position: absolute;
+  right: 1.25rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  pointer-events: none;
+}
+
+.suggestions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.suggestion-chip {
+  font-family: var(--font);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background-color: #FFFFFF;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.suggestion-chip:hover {
+  background-color: var(--blue-soft);
+  color: var(--blue);
+  border-color: var(--blue);
+}
+
+/* Collapsible Settings */
+.collapsible-card details summary {
+  cursor: pointer;
+  list-style: none;
+}
+.collapsible-card details summary::-webkit-details-marker {
+  display: none;
+}
+.card-header-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.url-helpers {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+/* Right Column: Live Output */
+.output-card {
+  position: sticky;
+  top: 6rem;
+}
+
+.status-pill {
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.status-pill.ready {
+  background-color: #E6F4EA;
+  color: #1E8E3E;
+}
+.status-pill.waiting {
+  background-color: #FEF7E0;
+  color: #B06000;
+}
+
+.qr-preview-box {
+  background-color: #FFFFFF;
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  margin-bottom: 1.25rem;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.qr-code-graphic svg {
+  display: block;
+  max-width: 240px;
+  height: auto;
+  border-radius: 8px;
+}
+
+.qr-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+  color: var(--ink-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.link-bar {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.link-input {
+  font-size: 0.85rem;
+  background-color: #F8F9FA;
+  text-overflow: ellipsis;
+}
+.toast-msg {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #1E8E3E;
+  margin-top: 0.2rem;
+}
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+/* Batch Manager */
+.batch-card {
+  margin-top: 1.5rem;
+}
+
+.batch-list {
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.batch-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: #FAFAFA;
+  gap: 0.75rem;
+}
+
+.batch-item-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.batch-item-label {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.batch-item-meta {
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+.batch-item-del {
+  background: none;
+  border: none;
+  color: #C5221F;
+  cursor: pointer;
+  padding: 0.3rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.batch-item-del:hover {
+  background-color: #FCE8E6;
+}
+
+.empty-batch-note {
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+  text-align: center;
+  padding: 1rem;
+}
+
+.batch-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.print-mode-select {
+  display: flex;
+  gap: 1.25rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Passcode Gate Modal */
+.passcode-gate {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(32, 33, 36, 0.7);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+.passcode-card {
+  background: #FFFFFF;
+  border-radius: var(--radius-card);
+  padding: 2.5rem 2rem;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+  text-align: center;
+}
+.passcode-card h2 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin: 1rem 0 0.25rem;
+}
+.passcode-subtitle {
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+  margin-bottom: 1.5rem;
+}
+.passcode-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.passcode-error {
+  color: #C5221F;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Sign Print Preview Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(32, 33, 36, 0.65);
+  backdrop-filter: blur(3px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+.modal-sheet {
+  background: #FFFFFF;
+  border-radius: var(--radius-card);
+  max-width: 650px;
+  width: 100%;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+.modal-header {
+  padding: 1.25rem 1.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+.modal-sign-content {
+  padding: 2rem;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  background-color: #F8F9FA;
+}
+.modal-footer {
+  padding: 1.25rem 1.75rem;
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid var(--border);
+}
+
+/* Sign Layout for Display & Print */
+.printable-sign {
+  background-color: #FFFFFF;
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 2.5rem 2rem;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.sign-brand {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  margin-bottom: 0.4rem;
+}
+
+.sign-headline {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.25;
+  margin-bottom: 1.25rem;
+}
+
+.sign-qr-wrap {
+  width: 240px;
+  height: 240px;
+  margin: 0 auto 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sign-qr-wrap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sign-label-box {
+  background-color: #F1F3F4;
+  border-radius: var(--radius-pill);
+  padding: 0.6rem 1.4rem;
+  margin-bottom: 0.85rem;
+}
+.sign-label-tagline {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--blue);
+  letter-spacing: 0.5px;
+}
+.sign-label-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.sign-subtext {
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+.sign-footer-badge {
+  font-size: 0.75rem;
+  color: #9AA0A6;
+  font-weight: 700;
+  margin-top: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ==========================================================
+   PRINT STYLESHEET
+   ========================================================== */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  /* Hide all interactive UI */
+  .app-header,
+  .main-layout,
+  .passcode-gate,
+  .modal-backdrop,
+  canvas {
+    display: none !important;
+  }
+
+  /* Dedicated Print Container is visible */
+  .print-container {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  /* 1 Sign per Page (A5 / Letter full poster) */
+  .print-container.mode-single .print-page {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    page-break-after: always;
+    break-after: page;
+    padding: 3rem 2rem;
+    box-sizing: border-box;
+  }
+
+  .print-container.mode-single .printable-sign {
+    border: none !important;
+    box-shadow: none !important;
+    max-width: 580px;
+    padding: 0;
+  }
+
+  .print-container.mode-single .sign-brand {
+    font-size: 3.2rem;
+  }
+  .print-container.mode-single .sign-headline {
+    font-size: 2.2rem;
+    margin-bottom: 2rem;
+  }
+  .print-container.mode-single .sign-qr-wrap {
+    width: 320px;
+    height: 320px;
+    margin-bottom: 2rem;
+  }
+  .print-container.mode-single .sign-label-box {
+    padding: 0.85rem 2rem;
+  }
+  .print-container.mode-single .sign-label-title {
+    font-size: 1.6rem;
+  }
+  .print-container.mode-single .sign-subtext {
+    font-size: 1.1rem;
+    margin-top: 0.5rem;
+  }
+
+  /* 4 Signs per Page (Grid Cards) */
+  .print-container.mode-batch-4 .print-sheet-4 {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    width: 100%;
+    height: 100vh;
+    page-break-after: always;
+    break-after: page;
+    box-sizing: border-box;
+    padding: 1.5cm;
+    gap: 1.5cm;
+  }
+
+  .print-container.mode-batch-4 .printable-sign {
+    border: 1px dashed #9AA0A6 !important;
+    box-shadow: none !important;
+    padding: 1.25rem;
+    justify-content: center;
+    max-width: 100%;
+  }
+
+  .print-container.mode-batch-4 .sign-brand {
+    font-size: 1.6rem;
+    margin-bottom: 0.2rem;
+  }
+  .print-container.mode-batch-4 .sign-headline {
+    font-size: 1.1rem;
+    margin-bottom: 0.6rem;
+  }
+  .print-container.mode-batch-4 .sign-qr-wrap {
+    width: 160px;
+    height: 160px;
+    margin-bottom: 0.6rem;
+  }
+  .print-container.mode-batch-4 .sign-label-box {
+    padding: 0.4rem 1rem;
+    margin-bottom: 0.4rem;
+  }
+  .print-container.mode-batch-4 .sign-label-title {
+    font-size: 0.95rem;
+  }
+  .print-container.mode-batch-4 .sign-subtext {
+    font-size: 0.75rem;
+  }
+}
+
+/* ===== Layout fixes: actions & batch no longer overlap ===== */
+/* The sticky output card let the Batch card slide over it while scrolling. Let the right column scroll normally. */
+.output-card { position: static; top: auto; }
+.output-column { display: flex; flex-direction: column; gap: 1.5rem; min-width: 0; }
+.batch-card { margin-top: 0; }
+
+/* Buttons wrap neatly instead of spilling over each other */
+.actions-grid {
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  align-items: stretch;
+}
+.actions-grid .pill-btn,
+.batch-actions .pill-btn {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 50px;
+  padding: 0.65rem 1rem;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.2;
+}
+.link-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+.link-bar .link-input { flex: 1 1 220px; min-width: 0; }
+.card-header { gap: 0.75rem; flex-wrap: wrap; }
+.print-mode-select { flex-wrap: wrap; gap: 0.6rem 1.25rem; }
+.print-mode-select label { display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; }
+
+/* The print area is only for printing: keep it off the normal page */
+.print-container { display: none; }
+@media print {
+  @page { margin: 0; }
+  .print-container { display: block !important; }
+}
+
+/* Live QR preview: the scalable SVG has no width of its own, so give it one (it was collapsing to 0 px) */
+.qr-code-graphic { width: 100%; max-width: 240px; margin: 0 auto; }
+.qr-code-graphic:empty { display: none; }
+.qr-code-graphic svg { width: 100%; height: auto; max-width: 240px; }
