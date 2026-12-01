@@ -1,0 +1,489 @@
+building_code,building_name,floor,access,url,status,local_file
+180 King ST S.,"","7th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/155180KING_07FLR.pdf,404 on server,
+ARC,"School of Architecture","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/047ARC_01FLR.pdf,downloaded,pdfs/047ARC_01FLR.pdf
+ARC,"School of Architecture","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/047ARC_02FLR.pdf,downloaded,pdfs/047ARC_02FLR.pdf
+ARC,"School of Architecture","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/047ARC_03FLR.pdf,downloaded,pdfs/047ARC_03FLR.pdf
+AL,"Arts Lecture Hall","Basement",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/009AL_B1FLR.pdf,downloaded,pdfs/009AL_B1FLR.pdf
+AL,"Arts Lecture Hall","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/009AL_01FLR.pdf,downloaded,pdfs/009AL_01FLR.pdf
+AL,"Arts Lecture Hall","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/009AL_02FLR.pdf,downloaded,pdfs/009AL_02FLR.pdf
+AVR,"AVRIL","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/072E10_01FLR.pdf,downloaded,pdfs/072E10_01FLR.pdf
+B1,"Biology 1","Basement",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/007B1_B1FLR.pdf,not attempted (restricted),
+B1,"Biology 1","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/007B1_01FLR.pdf,downloaded,pdfs/007B1_01FLR.pdf
+B1,"Biology 1","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/007B1_02FLR.pdf,downloaded,pdfs/007B1_02FLR.pdf
+B1,"Biology 1","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/007B1_03FLR.pdf,downloaded,pdfs/007B1_03FLR.pdf
+B2,"Biology 2","Basement",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/013B2_B1FLR.pdf,not attempted (restricted),
+B2,"Biology 2","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/013B2_01FLR.pdf,downloaded,pdfs/013B2_01FLR.pdf
+B2,"Biology 2","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/013B2_02FLR.pdf,downloaded,pdfs/013B2_02FLR.pdf
+B2,"Biology 2","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/013B2_03FLR.pdf,downloaded,pdfs/013B2_03FLR.pdf
+BAU,"Bauer Warehouse","1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/040BAU_01FLR.pdf,not attempted (restricted),
+BMH,"B.C. Matthews Hall and  		LHI - Lyle S. Hallman Institute for Health Promotion","Basement",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/032BMH_B1FLR.pdf,downloaded,pdfs/032BMH_B1FLR.pdf
+BMH,"B.C. Matthews Hall and  		LHI - Lyle S. Hallman Institute for Health Promotion","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/032BMH_01FLR.pdf,downloaded,pdfs/032BMH_01FLR.pdf
+BMH,"B.C. Matthews Hall and  		LHI - Lyle S. Hallman Institute for Health Promotion","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/032BMH_02FLR.pdf,downloaded,pdfs/032BMH_02FLR.pdf
+BMH,"B.C. Matthews Hall and  		LHI - Lyle S. Hallman Institute for Health Promotion","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/032BMH_03FLR.pdf,downloaded,pdfs/032BMH_03FLR.pdf
+BMH,"B.C. Matthews Hall and  		LHI - Lyle S. Hallman Institute for Health Promotion","4th floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/032BMH_04FLR.pdf,downloaded,pdfs/032BMH_04FLR.pdf
+BSC,"Bright Starts Daycare","1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/153UWD_01FLR.pdf,not attempted (restricted),
+BSC,"Bright Starts Daycare","2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/153UWD_02FLR.pdf,not attempted (restricted),
+C2,"Chemistry 2","Basement",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/028C2_B1FLR.pdf,downloaded,pdfs/028C2_B1FLR.pdf
+C2,"Chemistry 2","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/028C2_01FLR.pdf,downloaded,pdfs/028C2_01FLR.pdf
+C2,"Chemistry 2","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/028C2_02FLR.pdf,downloaded,pdfs/028C2_02FLR.pdf
+C2,"Chemistry 2","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/028C2_03FLR.pdf,downloaded,pdfs/028C2_03FLR.pdf
+C2,"Chemistry 2","4th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/028C2_04FLR.pdf,404 on server,
+CIF,"Columbia Icefield","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/042CIF_01FLR.pdf,downloaded,pdfs/042CIF_01FLR.pdf
+CLV,"Columbia Lake Village","Community Centre Basement",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/043CLV_COMM_CTR_B1FLR.pdf,removed (residence - treated as restricted),
+CLV,"Columbia Lake Village","Community Centre 1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/043CLV_COMM_CTR_01FLR.pdf,removed (residence - treated as restricted),
+CLV,"Columbia Lake Village","Community Centre 2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/043CLV_COMM_CTR_02FLR.pdf,removed (residence - treated as restricted),
+CLV,"Columbia Lake Village","Block A 1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/043CLV_BLOCK_A_01FLR.pdf,not attempted (restricted),
+CLV,"Columbia Lake Village","Block A 2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/043CLV_BLOCK_A_02FLR.pdf,not attempted (restricted),
+CLV,"Columbia Lake Village","Block B 1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/043CLV_BLOCK_B_01FLR.pdf,not attempted (restricted),
+CLV,"Columbia Lake Village","Block B 2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/043CLV_BLOCK_B_02FLR.pdf,not attempted (restricted),
+CLV,"Columbia Lake Village","Block C 1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/043CLV_BLOCK_C_01FLR.pdf,not attempted (restricted),
+CLV,"Columbia Lake Village","Block C 2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/043CLV_BLOCK_C_02FLR.pdf,not attempted (restricted),
+CLV,"Columbia Lake Village","Block D 1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/043CLV_BLOCK_D_01FLR.pdf,not attempted (restricted),
+CLV,"Columbia Lake Village","Block D 2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/043CLV_BLOCK_D_02FLR.pdf,not attempted (restricted),
+CLV,"Columbia Lake Village","Block E 1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/043CLV_BLOCK_E_01FLR.pdf,not attempted (restricted),
+CLV,"Columbia Lake Village","Block E 2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/043CLV_BLOCK_E_02FLR.pdf,not attempted (restricted),
+CLV,"Columbia Lake Village","Block F 1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/043CLV_BLOCK_F_01FLR.pdf,not attempted (restricted),
+CLV,"Columbia Lake Village","Block F 2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/043CLV_BLOCK_F_02FLR.pdf,not attempted (restricted),
+CLV,"Columbia Lake Village","Block G 1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/043CLV_BLOCK_G_01FLR.pdf,not attempted (restricted),
+CLV,"Columbia Lake Village","Block G 2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/043CLV_BLOCK_G_02FLR.pdf,not attempted (restricted),
+CLV,"Columbia Lake Village","Block H 1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/043CLV_BLOCK_H_01FLR.pdf,not attempted (restricted),
+CLV,"Columbia Lake Village","Block H 2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/043CLV_BLOCK_H_02FLR.pdf,not attempted (restricted),
+CLV,"Columbia Lake Village","Block J 1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/043CLV_BLOCK_J_01FLR.pdf,not attempted (restricted),
+CLV,"Columbia Lake Village","Block J 2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/043CLV_BLOCK_J_02FLR.pdf,not attempted (restricted),
+CLV,"Columbia Lake Village","Block K 1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/043CLV_BLOCK_K_01FLR.pdf,not attempted (restricted),
+CLV,"Columbia Lake Village","Block K 2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/043CLV_BLOCK_K_02FLR.pdf,not attempted (restricted),
+CLV,"Columbia Lake Village","Block L 1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/043CLV_BLOCK_L_01FLR.pdf,not attempted (restricted),
+CLV,"Columbia Lake Village","Block L 2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/043CLV_BLOCK_L_02FLR.pdf,not attempted (restricted),
+CLV,"Columbia Lake Village","Block M 1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/043CLV_BLOCK_M_01FLR.pdf,not attempted (restricted),
+CLV,"Columbia Lake Village","Block M 2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/043CLV_BLOCK_M_02FLR.pdf,not attempted (restricted),
+CLV,"Columbia Lake Village","Block N 1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/043CLV_BLOCK_N_01FLR.pdf,not attempted (restricted),
+CLV,"Columbia Lake Village","Block N 2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/043CLV_BLOCK_N_02FLR.pdf,not attempted (restricted),
+CLV,"Columbia Lake Village","Block P 1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/043CLV_BLOCK_P_01FLR.pdf,not attempted (restricted),
+CLV,"Columbia Lake Village","Block P 2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/043CLV_BLOCK_P_02FLR.pdf,not attempted (restricted),
+CMH,"Claudette Millar Hall","Basement",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/068CMH_B1FLR.pdf,not attempted (restricted),
+CMH,"Claudette Millar Hall","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/068CMH_01FLR.pdf,removed (residence - treated as restricted),
+CMH,"Claudette Millar Hall","2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/068CMH_02FLR.pdf,not attempted (restricted),
+CMH,"Claudette Millar Hall","3rd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/068CMH_03FLR.pdf,not attempted (restricted),
+CMH,"Claudette Millar Hall","4th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/068CMH_04FLR.pdf,not attempted (restricted),
+CMH,"Claudette Millar Hall","5th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/068CMH_05FLR.pdf,not attempted (restricted),
+CMH,"Claudette Millar Hall","6th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/068CMH_06FLR.pdf,not attempted (restricted),
+CMH,"Claudette Millar Hall","7th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/068CMH_07FLR.pdf,not attempted (restricted),
+CMH,"Claudette Millar Hall","8th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/068CMH_08FLR.pdf,not attempted (restricted),
+CMH,"Claudette Millar Hall","9th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/068CMH_09FLR.pdf,not attempted (restricted),
+CMH,"Claudette Millar Hall","10th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/068CMH_10FLR.pdf,not attempted (restricted),
+CMH,"Claudette Millar Hall","11th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/068CMH_11FLR.pdf,not attempted (restricted),
+CMH,"Claudette Millar Hall","12th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/068CMH_12FLR.pdf,not attempted (restricted),
+CMH,"Claudette Millar Hall","13th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/068CMH_13FLR.pdf,not attempted (restricted),
+COM,"Commissary","Basement",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/015COM_B1FLR.pdf,404 on server,
+COM,"Commissary","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/015COM_01FLR.pdf,downloaded,pdfs/015COM_01FLR.pdf
+COM,"Commissary","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/015COM_02FLR.pdf,downloaded,pdfs/015COM_02FLR.pdf
+CPH,"Carl A. Pollock Hall","Basement",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/029CPH_B1FLR.pdf,not attempted (restricted),
+CPH,"Carl A. Pollock Hall","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/029CPH_01FLR.pdf,downloaded,pdfs/029CPH_01FLR.pdf
+CPH,"Carl A. Pollock Hall","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/029CPH_02FLR.pdf,downloaded,pdfs/029CPH_02FLR.pdf
+CPH,"Carl A. Pollock Hall","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/029CPH_03FLR.pdf,downloaded,pdfs/029CPH_03FLR.pdf
+CPH,"Carl A. Pollock Hall","4th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/029CPH_04FLR.pdf,downloaded,pdfs/029CPH_04FLR.pdf
+DC,"William G. Davis Computer Research Centre","Basement",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/037DC_B1FLR.pdf,downloaded,pdfs/037DC_B1FLR.pdf
+DC,"William G. Davis Computer Research Centre","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/037DC_01FLR.pdf,downloaded,pdfs/037DC_01FLR.pdf
+DC,"William G. Davis Computer Research Centre","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/037DC_02FLR.pdf,downloaded,pdfs/037DC_02FLR.pdf
+DC,"William G. Davis Computer Research Centre","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/037DC_03FLR.pdf,downloaded,pdfs/037DC_03FLR.pdf
+DC,"William G. Davis Computer Research Centre","Penthouse",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/037DC_PHFLR.pdf,404 on server,
+DMS,"Digital Media Stratford","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/055DMS_01FLR.pdf,downloaded,pdfs/055DMS_01FLR.pdf
+DMS,"Digital Media Stratford","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/055DMS_02FLR.pdf,downloaded,pdfs/055DMS_02FLR.pdf
+DMS,"Digital Media Stratford","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/055DMS_03FLR.pdf,downloaded,pdfs/055DMS_03FLR.pdf
+DWE,"Douglas Wright Engineering Building","Basement",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/001DWE_B1FLR.pdf,not attempted (restricted),
+DWE,"Douglas Wright Engineering Building","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/001DWE_01FLR.pdf,downloaded,pdfs/001DWE_01FLR.pdf
+DWE,"Douglas Wright Engineering Building","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/001DWE_02FLR.pdf,downloaded,pdfs/001DWE_02FLR.pdf
+DWE,"Douglas Wright Engineering Building","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/001DWE_03FLR.pdf,downloaded,pdfs/001DWE_03FLR.pdf
+E2,"Engineering 2","Basement",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/002E2_B1FLR.pdf,not attempted (restricted),
+E2,"Engineering 2","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/002E2_01FLR.pdf,downloaded,pdfs/002E2_01FLR.pdf
+E2,"Engineering 2","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/002E2_02FLR.pdf,downloaded,pdfs/002E2_02FLR.pdf
+E2,"Engineering 2","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/002E2_03FLR.pdf,downloaded,pdfs/002E2_03FLR.pdf
+E2,"Engineering 2","4th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/002E2_04FLR.pdf,downloaded,pdfs/002E2_04FLR.pdf
+E3,"Engineering 3","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/003E3_01FLR.pdf,downloaded,pdfs/003E3_01FLR.pdf
+E3,"Engineering 3","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/003E3_02FLR.pdf,downloaded,pdfs/003E3_02FLR.pdf
+E3,"Engineering 3","2nd Floor Mezzanine",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/003E3_02FLR_MEZ.pdf,downloaded,pdfs/003E3_02FLR_MEZ.pdf
+E3,"Engineering 3","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/003E3_03FLR.pdf,downloaded,pdfs/003E3_03FLR.pdf
+E3,"Engineering 3","4th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/003E3_04FLR.pdf,downloaded,pdfs/003E3_04FLR.pdf
+E5,"Engineering 5","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/053E5_01FLR.pdf,downloaded,pdfs/053E5_01FLR.pdf
+E5,"Engineering 5","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/053E5_02FLR.pdf,downloaded,pdfs/053E5_02FLR.pdf
+E5,"Engineering 5","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/053E5_03FLR.pdf,downloaded,pdfs/053E5_03FLR.pdf
+E5,"Engineering 5","4th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/053E5_04FLR.pdf,downloaded,pdfs/053E5_04FLR.pdf
+E5,"Engineering 5","5th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/053E5_05FLR.pdf,downloaded,pdfs/053E5_05FLR.pdf
+E5,"Engineering 5","6th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/053E5_06FLR.pdf,downloaded,pdfs/053E5_06FLR.pdf
+E6,"Engineering 6","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/060E6_01FLR.pdf,downloaded,pdfs/060E6_01FLR.pdf
+E6,"Engineering 6","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/060E6_02FLR.pdf,downloaded,pdfs/060E6_02FLR.pdf
+E6,"Engineering 6","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/060E6_03FLR.pdf,downloaded,pdfs/060E6_03FLR.pdf
+E6,"Engineering 6","4th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/060E6_04FLR.pdf,downloaded,pdfs/060E6_04FLR.pdf
+E6,"Engineering 6","5th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/060E6_05FLR.pdf,downloaded,pdfs/060E6_05FLR.pdf
+E6,"Engineering 6","6th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/060E6_06FLR.pdf,404 on server,
+EC1,"East Campus 1","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/062EC1_01FLR.pdf,downloaded,pdfs/062EC1_01FLR.pdf
+EC1,"East Campus 1","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/062EC1_02FLR.pdf,downloaded,pdfs/062EC1_02FLR.pdf
+EC2,"East Campus 2","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/063EC2_01FLR.pdf,downloaded,pdfs/063EC2_01FLR.pdf
+EC2,"East Campus 2","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/063EC2_02FLR.pdf,downloaded,pdfs/063EC2_02FLR.pdf
+EC2,"East Campus 2","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/063EC2_03FLR.pdf,downloaded,pdfs/063EC2_03FLR.pdf
+EC2,"East Campus 2","4th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/063EC2_04FLR.pdf,downloaded,pdfs/063EC2_04FLR.pdf
+EC3,"East Campus 3","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/064EC3_01FLR.pdf,downloaded,pdfs/064EC3_01FLR.pdf
+EC3,"East Campus 3","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/064EC3_02FLR.pdf,downloaded,pdfs/064EC3_02FLR.pdf
+EC4,"East Campus 4","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/065EC4_01FLR.pdf,downloaded,pdfs/065EC4_01FLR.pdf
+EC4,"East Campus 4","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/065EC4_02FLR.pdf,downloaded,pdfs/065EC4_02FLR.pdf
+EC5,"East Campus 5","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/066EC5_01FLR.pdf,downloaded,pdfs/066EC5_01FLR.pdf
+EC5,"East Campus 5","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/066EC5_02FLR.pdf,downloaded,pdfs/066EC5_02FLR.pdf
+EC5,"East Campus 5","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/066EC5_03FLR.pdf,downloaded,pdfs/066EC5_03FLR.pdf
+EC5,"East Campus 5","4th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/066EC5_04FLR.pdf,downloaded,pdfs/066EC5_04FLR.pdf
+ECH,"East Campus Hall","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/036ECH_01FLR.pdf,downloaded,pdfs/036ECH_01FLR.pdf
+ECH,"East Campus Hall","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/036ECH_02FLR.pdf,downloaded,pdfs/036ECH_02FLR.pdf
+EIT,"Centre for Environmental and Information Technology","Lower Level",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/039EIT_LLFLR.pdf,downloaded,pdfs/039EIT_LLFLR.pdf
+EIT,"Centre for Environmental and Information Technology","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/039EIT_01FLR.pdf,downloaded,pdfs/039EIT_01FLR.pdf
+EIT,"Centre for Environmental and Information Technology","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/039EIT_02FLR.pdf,downloaded,pdfs/039EIT_02FLR.pdf
+EIT,"Centre for Environmental and Information Technology","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/039EIT_03FLR.pdf,downloaded,pdfs/039EIT_03FLR.pdf
+EIT,"Centre for Environmental and Information Technology","4th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/039EIT_04FLR.pdf,downloaded,pdfs/039EIT_04FLR.pdf
+EIT,"Centre for Environmental and Information Technology","5th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/039EIT_05FLR.pdf,downloaded,pdfs/039EIT_05FLR.pdf
+EIT,"Centre for Environmental and Information Technology","6th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/039EIT_06FLR.pdf,downloaded,pdfs/039EIT_06FLR.pdf
+EIT,"Centre for Environmental and Information Technology","7th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/039EIT_07FLR.pdf,404 on server,
+ERC,"Energy Research Centre","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/048ERC_01FLR.pdf,downloaded,pdfs/048ERC_01FLR.pdf
+ERC,"Energy Research Centre","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/048ERC_02FLR.pdf,downloaded,pdfs/048ERC_02FLR.pdf
+ERC,"Energy Research Centre","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/048ERC_03FLR.pdf,downloaded,pdfs/048ERC_03FLR.pdf
+ESC,"Earth Sciences & Chemistry","Basement",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/006ESC_B1FLR.pdf,not attempted (restricted),
+ESC,"Earth Sciences & Chemistry","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/006ESC_01FLR.pdf,downloaded,pdfs/006ESC_01FLR.pdf
+ESC,"Earth Sciences & Chemistry","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/006ESC_02FLR.pdf,downloaded,pdfs/006ESC_02FLR.pdf
+ESC,"Earth Sciences & Chemistry","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/006ESC_03FLR.pdf,downloaded,pdfs/006ESC_03FLR.pdf
+ESC,"Earth Sciences & Chemistry","4th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/006ESC_04FLR.pdf,downloaded,pdfs/006ESC_04FLR.pdf
+EV1,"Environment 1","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/010EV1_01FLR.pdf,downloaded,pdfs/010EV1_01FLR.pdf
+EV1,"Environment 1","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/010EV1_02FLR.pdf,downloaded,pdfs/010EV1_02FLR.pdf
+EV1,"Environment 1","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/010EV1_03FLR.pdf,downloaded,pdfs/010EV1_03FLR.pdf
+EV1,"Environment 1","4th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/010EV1_04FLR.pdf,not attempted (restricted),
+EV1,"Environment 1","5th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/010EV1_05FLR.pdf,not attempted (restricted),
+EV2,"Environment 2","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/034EV2_01FLR.pdf,downloaded,pdfs/034EV2_01FLR.pdf
+EV2,"Environment 2","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/034EV2_02FLR.pdf,downloaded,pdfs/034EV2_02FLR.pdf
+EV2,"Environment 2","3rd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/034EV2_03FLR.pdf,not attempted (restricted),
+EV3,"Environment 3","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/057EV3_01FLR.pdf,downloaded,pdfs/057EV3_01FLR.pdf
+EV3,"Environment 3","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/057EV3_02FLR.pdf,downloaded,pdfs/057EV3_02FLR.pdf
+EV3,"Environment 3","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/057EV3_03FLR.pdf,downloaded,pdfs/057EV3_03FLR.pdf
+EV3,"Environment 3","4th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/057EV3_04FLR.pdf,downloaded,pdfs/057EV3_04FLR.pdf
+FED,"Federation Hall","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/035FED_01FLR.pdf,downloaded,pdfs/035FED_01FLR.pdf
+FED,"Federation Hall","Mezzanine",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/035FED_02FLR.pdf,downloaded,pdfs/035FED_02FLR.pdf
+GA,"335 Gage Ave.","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/132GA_01FLR.pdf,404 on server,
+GH,"Graduate House","Basement",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/104GH_B1FLR.pdf,404 on server,
+GH,"Graduate House","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/104GH_01FLR.pdf,downloaded,pdfs/104GH_01FLR.pdf
+GH,"Graduate House","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/104GH_02FLR.pdf,downloaded,pdfs/104GH_02FLR.pdf
+GSC,"General Services Complex","Basement",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/014GSC_B1FLR.pdf,not attempted (restricted),
+GSC,"General Services Complex","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/014GSC_01FLR.pdf,downloaded,pdfs/014GSC_01FLR.pdf
+GSC,"General Services Complex","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/014GSC_02FLR.pdf,downloaded,pdfs/014GSC_02FLR.pdf
+HH,"J.G. Hagey Hall of the Humanities","Basement",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/024HH_B1FLR.pdf,downloaded,pdfs/024HH_B1FLR.pdf
+HH,"J.G. Hagey Hall of the Humanities","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/024HH_01FLR.pdf,downloaded,pdfs/024HH_01FLR.pdf
+HH,"J.G. Hagey Hall of the Humanities","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/024HH_02FLR.pdf,downloaded,pdfs/024HH_02FLR.pdf
+HH,"J.G. Hagey Hall of the Humanities","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/024HH_03FLR.pdf,downloaded,pdfs/024HH_03FLR.pdf
+HH,"J.G. Hagey Hall of the Humanities","4th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/024HH_04FLR.pdf,downloaded,pdfs/024HH_04FLR.pdf
+HS,"Health Services","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/022HS_01FLR.pdf,downloaded,pdfs/022HS_01FLR.pdf
+HS,"Health Services","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/022HS_02FLR.pdf,downloaded,pdfs/022HS_02FLR.pdf
+IHB- Integrated Health Building,"","Basement",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/052IHB_B1FLR.pdf,downloaded,pdfs/052IHB_B1FLR.pdf
+IHB- Integrated Health Building,"","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/052IHB_01FLR.pdf,downloaded,pdfs/052IHB_01FLR.pdf
+IHB- Integrated Health Building,"","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/052IHB_02FLR.pdf,downloaded,pdfs/052IHB_02FLR.pdf
+IHB- Integrated Health Building,"","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/052IHB_03FLR.pdf,downloaded,pdfs/052IHB_03FLR.pdf
+LIB,"Dana Porter Library","Basement",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/008LIB_B1FLR.pdf,not attempted (restricted),
+LIB,"Dana Porter Library","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/008LIB_01FLR.pdf,downloaded,pdfs/008LIB_01FLR.pdf
+LIB,"Dana Porter Library","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/008LIB_02FLR.pdf,downloaded,pdfs/008LIB_02FLR.pdf
+LIB,"Dana Porter Library","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/008LIB_03FLR.pdf,downloaded,pdfs/008LIB_03FLR.pdf
+LIB,"Dana Porter Library","4th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/008LIB_04FLR.pdf,downloaded,pdfs/008LIB_04FLR.pdf
+LIB,"Dana Porter Library","5th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/008LIB_05FLR.pdf,downloaded,pdfs/008LIB_05FLR.pdf
+LIB,"Dana Porter Library","6th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/008LIB_06FLR.pdf,downloaded,pdfs/008LIB_06FLR.pdf
+LIB,"Dana Porter Library","7th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/008LIB_07FLR.pdf,downloaded,pdfs/008LIB_07FLR.pdf
+LIB,"Dana Porter Library","8th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/008LIB_08FLR.pdf,downloaded,pdfs/008LIB_08FLR.pdf
+LIB,"Dana Porter Library","9th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/008LIB_09FLR.pdf,downloaded,pdfs/008LIB_09FLR.pdf
+LIB,"Dana Porter Library","10th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/008LIB_10FLR.pdf,downloaded,pdfs/008LIB_10FLR.pdf
+LIB,"Dana Porter Library","Penthouse",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/008LIB_PHFLR.pdf,404 on server,
+M3,"Mathematics 3","Basement",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/056M3_B1FLR.pdf,404 on server,
+M3,"Mathematics 3","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/056M3_01FLR.pdf,downloaded,pdfs/056M3_01FLR.pdf
+M3,"Mathematics 3","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/056M3_02FLR.pdf,downloaded,pdfs/056M3_02FLR.pdf
+M3,"Mathematics 3","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/056M3_03FLR.pdf,downloaded,pdfs/056M3_03FLR.pdf
+M3,"Mathematics 3","4th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/056M3_04FLR.pdf,downloaded,pdfs/056M3_04FLR.pdf
+MC,"Mathematics & Computer","Basement",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/017MC_B1FLR.pdf,404 on server,
+MC,"Mathematics & Computer","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/017MC_01FLR.pdf,downloaded,pdfs/017MC_01FLR.pdf
+MC,"Mathematics & Computer","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/017MC_02FLR.pdf,downloaded,pdfs/017MC_02FLR.pdf
+MC,"Mathematics & Computer","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/017MC_03FLR.pdf,downloaded,pdfs/017MC_03FLR.pdf
+MC,"Mathematics & Computer","4th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/017MC_04FLR.pdf,downloaded,pdfs/017MC_04FLR.pdf
+MC,"Mathematics & Computer","5th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/017MC_05FLR.pdf,downloaded,pdfs/017MC_05FLR.pdf
+MC,"Mathematics & Computer","6th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/017MC_06FLR.pdf,downloaded,pdfs/017MC_06FLR.pdf
+MC,"Mathematics & Computer","Penthouse",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/017MC_PHFLR.pdf,404 on server,
+MHR,"Minota Hagey Residence","1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/023MHR_01FLR.pdf,not attempted (restricted),
+MHR,"Minota Hagey Residence","2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/023MHR_02FLR.pdf,not attempted (restricted),
+MHR,"Minota Hagey Residence","3rd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/023MHR_03FLR.pdf,not attempted (restricted),
+MKV,"William Lyon Mackenzie King Village","Link",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/044MKV_00FLR.pdf,removed (residence - treated as restricted),
+MKV,"William Lyon Mackenzie King Village","1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/044MKV_01FLR.pdf,not attempted (restricted),
+MKV,"William Lyon Mackenzie King Village","2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/044MKV_02FLR.pdf,not attempted (restricted),
+MKV,"William Lyon Mackenzie King Village","3rd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/044MKV_03FLR.pdf,not attempted (restricted),
+MKV,"William Lyon Mackenzie King Village","4th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/044MKV_04FLR.pdf,not attempted (restricted),
+MKV,"William Lyon Mackenzie King Village","5th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/044MKV_05FLR.pdf,not attempted (restricted),
+ML,"Modern Languages","Basement",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/005ML_B1FLR.pdf,not attempted (restricted),
+ML,"Modern Languages","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/005ML_01FLR.pdf,downloaded,pdfs/005ML_01FLR.pdf
+ML,"Modern Languages","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/005ML_02FLR.pdf,downloaded,pdfs/005ML_02FLR.pdf
+ML,"Modern Languages","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/005ML_03FLR.pdf,downloaded,pdfs/005ML_03FLR.pdf
+NH,"Ira G. Needles Hall","Basement",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/031NH_B1FLR.pdf,downloaded,pdfs/031NH_B1FLR.pdf
+NH,"Ira G. Needles Hall","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/031NH_01FLR.pdf,downloaded,pdfs/031NH_01FLR.pdf
+NH,"Ira G. Needles Hall","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/031NH_02FLR.pdf,downloaded,pdfs/031NH_02FLR.pdf
+NH,"Ira G. Needles Hall","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/031NH_03FLR.pdf,downloaded,pdfs/031NH_03FLR.pdf
+NH,"Ira G. Needles Hall","4th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/031NH_04FLR.pdf,404 on server,
+OPT,"Optometry","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/033OPT_01FLR.pdf,downloaded,pdfs/033OPT_01FLR.pdf
+OPT,"Optometry","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/033OPT_02FLR.pdf,downloaded,pdfs/033OPT_02FLR.pdf
+OPT,"Optometry","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/033OPT_03FLR.pdf,downloaded,pdfs/033OPT_03FLR.pdf
+OPT,"Optometry","4th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/033OPT_04FLR.pdf,downloaded,pdfs/033OPT_04FLR.pdf
+PAC,"Physical Activities Complex","Basement",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/018PAC_B1FLR.pdf,not attempted (restricted),
+PAC,"Physical Activities Complex","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/018PAC_01FLR.pdf,downloaded,pdfs/018PAC_01FLR.pdf
+PAC,"Physical Activities Complex","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/018PAC_02FLR.pdf,downloaded,pdfs/018PAC_02FLR.pdf
+PAC,"Physical Activities Complex","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/018PAC_03FLR.pdf,downloaded,pdfs/018PAC_03FLR.pdf
+PAS,"Psychology, Anthropology & Sociology","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/030PAS_01FLR.pdf,404 on server,
+PAS,"Psychology, Anthropology & Sociology","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/030PAS_02FLR.pdf,404 on server,
+PAS,"Psychology, Anthropology & Sociology","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/030PAS_03FLR.pdf,404 on server,
+PAS,"Psychology, Anthropology & Sociology","4th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/030PAS_04FLR.pdf,404 on server,
+PAS,"Psychology, Anthropology & Sociology","5th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/030PAS_05FLR.pdf,not attempted (restricted),
+PHR,"School of Pharmacy","Basement",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/049PHR_B1FLR.pdf,downloaded,pdfs/049PHR_B1FLR.pdf
+PHR,"School of Pharmacy","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/049PHR_01FLR.pdf,downloaded,pdfs/049PHR_01FLR.pdf
+PHR,"School of Pharmacy","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/049PHR_02FLR.pdf,downloaded,pdfs/049PHR_02FLR.pdf
+PHR,"School of Pharmacy","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/049PHR_03FLR.pdf,downloaded,pdfs/049PHR_03FLR.pdf
+PHR,"School of Pharmacy","4th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/049PHR_04FLR.pdf,downloaded,pdfs/049PHR_04FLR.pdf
+PHR,"School of Pharmacy","5th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/049PHR_05FLR.pdf,downloaded,pdfs/049PHR_05FLR.pdf
+PHR,"School of Pharmacy","6th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/049PHR_06FLR.pdf,downloaded,pdfs/049PHR_06FLR.pdf
+PHR,"School of Pharmacy","7th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/049PHR_07FLR.pdf,downloaded,pdfs/049PHR_07FLR.pdf
+PHR,"School of Pharmacy","8th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/049PHR_08FLR.pdf,not attempted (restricted),
+PHR,"School of Pharmacy","9th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/049PHR_09FLR.pdf,not attempted (restricted),
+PHY,"Physics","Basement",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/004PHY_B1FLR.pdf,not attempted (restricted),
+PHY,"Physics","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/004PHY_01FLR.pdf,downloaded,pdfs/004PHY_01FLR.pdf
+PHY,"Physics","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/004PHY_02FLR.pdf,downloaded,pdfs/004PHY_02FLR.pdf
+PHY,"Physics","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/004PHY_03FLR.pdf,downloaded,pdfs/004PHY_03FLR.pdf
+PHY,"Physics","4th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/004PHY_04FLR.pdf,downloaded,pdfs/004PHY_04FLR.pdf
+PSE,"Pearl Sullivan Engineering Building","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/067E7_01FLR.pdf,downloaded,pdfs/067E7_01FLR.pdf
+PSE,"Pearl Sullivan Engineering Building","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/067E7_02FLR.pdf,downloaded,pdfs/067E7_02FLR.pdf
+PSE,"Pearl Sullivan Engineering Building","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/067E7_03FLR.pdf,downloaded,pdfs/067E7_03FLR.pdf
+PSE,"Pearl Sullivan Engineering Building","4th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/067E7_04FLR.pdf,downloaded,pdfs/067E7_04FLR.pdf
+PSE,"Pearl Sullivan Engineering Building","5th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/067E7_05FLR.pdf,downloaded,pdfs/067E7_05FLR.pdf
+PSE,"Pearl Sullivan Engineering Building","6th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/067E7_06FLR.pdf,downloaded,pdfs/067E7_06FLR.pdf
+PSE,"Pearl Sullivan Engineering Building","7th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/067E7_07FLR.pdf,downloaded,pdfs/067E7_07FLR.pdf
+PSE,"Pearl Sullivan Engineering Building","8th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/067E7_08FLR.pdf,404 on server,
+QNC,"Quantum Nano Centre","Concourse",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/050QNC_0B_CON.pdf,downloaded,pdfs/050QNC_0B_CON.pdf
+QNC,"Quantum Nano Centre","Mezzanine",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/050QNC_0M_MEZ.pdf,downloaded,pdfs/050QNC_0M_MEZ.pdf
+QNC,"Quantum Nano Centre","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/050QNC_01FLR.pdf,downloaded,pdfs/050QNC_01FLR.pdf
+QNC,"Quantum Nano Centre","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/050QNC_02FLR.pdf,downloaded,pdfs/050QNC_02FLR.pdf
+QNC,"Quantum Nano Centre","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/050QNC_03FLR.pdf,downloaded,pdfs/050QNC_03FLR.pdf
+QNC,"Quantum Nano Centre","4th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/050QNC_04FLR.pdf,downloaded,pdfs/050QNC_04FLR.pdf
+QNC,"Quantum Nano Centre","5th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/050QNC_05FLR.pdf,downloaded,pdfs/050QNC_05FLR.pdf
+QNC,"Quantum Nano Centre","6th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/050QNC_06FLR.pdf,404 on server,
+RAC,"Research Advancement Centre","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/051RAC_01FLR.pdf,downloaded,pdfs/051RAC_01FLR.pdf
+RAC,"Research Advancement Centre","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/051RAC_02FLR.pdf,downloaded,pdfs/051RAC_02FLR.pdf
+RAC,"Research Advancement Centre","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/051RAC_03FLR.pdf,downloaded,pdfs/051RAC_03FLR.pdf
+RAC,"Research Advancement Centre","4th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/051RAC_04FLR.pdf,not attempted (restricted),
+RA2,"Research Advancement Centre 2","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/058RA2_01FLR.pdf,downloaded,pdfs/058RA2_01FLR.pdf
+RA2,"Research Advancement Centre 2","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/058RA2_02FLR.pdf,downloaded,pdfs/058RA2_02FLR.pdf
+RA2,"Research Advancement Centre 2","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/058RA2_03FLR.pdf,downloaded,pdfs/058RA2_03FLR.pdf
+RA2,"Research Advancement Centre 2","4th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/058RA2_04FLR.pdf,404 on server,
+RCH,"J.R. Coutts Engineering Lecture Hall","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/011RCH_01FLR.pdf,downloaded,pdfs/011RCH_01FLR.pdf
+RCH,"J.R. Coutts Engineering Lecture Hall","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/011RCH_02FLR.pdf,downloaded,pdfs/011RCH_02FLR.pdf
+RCH,"J.R. Coutts Engineering Lecture Hall","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/011RCH_03FLR.pdf,downloaded,pdfs/011RCH_03FLR.pdf
+REV,"Ron Eydt Village","Central Complex 1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/025REV_CC_01FLR.pdf,removed (residence - treated as restricted),
+REV,"Ron Eydt Village","Central Complex 2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/025REV_CC_02FLR.pdf,removed (residence - treated as restricted),
+REV,"Ron Eydt Village","Central Complex 3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/025REV_CC_03FLR.pdf,removed (residence - treated as restricted),
+REV,"Ron Eydt Village","North Hall 1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/025REV_NH_01FLR.pdf,not attempted (restricted),
+REV,"Ron Eydt Village","North Hall 2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/025REV_NH_02FLR.pdf,not attempted (restricted),
+REV,"Ron Eydt Village","North Hall 3rd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/025REV_NH_03FLR.pdf,not attempted (restricted),
+REV,"Ron Eydt Village","South Hall 1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/025REV_SH_01FLR.pdf,not attempted (restricted),
+REV,"Ron Eydt Village","South Hall 2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/025REV_SH_02FLR.pdf,not attempted (restricted),
+REV,"Ron Eydt Village","South Hall 3rd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/025REV_SH_03FLR.pdf,not attempted (restricted),
+REV,"Ron Eydt Village","East Hall 1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/025REV_EH_01FLR.pdf,not attempted (restricted),
+REV,"Ron Eydt Village","East Hall 2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/025REV_EH_02FLR.pdf,not attempted (restricted),
+REV,"Ron Eydt Village","East Hall 3rd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/025REV_EH_03FLR.pdf,not attempted (restricted),
+REV,"Ron Eydt Village","West Hall 1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/025REV_WH_01FLR.pdf,not attempted (restricted),
+REV,"Ron Eydt Village","West Hall 2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/025REV_WH_02FLR.pdf,not attempted (restricted),
+REV,"Ron Eydt Village","West Hall 3rd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/025REV_WH_03FLR.pdf,not attempted (restricted),
+SCH,"South Campus Hall","Basement",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/016SCH_B1FLR.pdf,downloaded,pdfs/016SCH_B1FLR.pdf
+SCH,"South Campus Hall","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/016SCH_01FLR.pdf,downloaded,pdfs/016SCH_01FLR.pdf
+SCH,"South Campus Hall","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/016SCH_02FLR.pdf,downloaded,pdfs/016SCH_02FLR.pdf
+SCH,"South Campus Hall","Penthouse",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/016SCH_PHFLR.pdf,404 on server,
+SLC,"Student Life Centre","Basement",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/019SLC_B1FLR.pdf,downloaded,pdfs/019SLC_B1FLR.pdf
+SLC,"Student Life Centre","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/019SLC_01FLR.pdf,downloaded,pdfs/019SLC_01FLR.pdf
+SLC,"Student Life Centre","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/019SLC_02FLR.pdf,downloaded,pdfs/019SLC_02FLR.pdf
+SLC,"Student Life Centre","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/019SLC_03FLR.pdf,downloaded,pdfs/019SLC_03FLR.pdf
+STC,"Science Teaching Complex","Basement",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/054STC_B1FLR.pdf,downloaded,pdfs/054STC_B1FLR.pdf
+STC,"Science Teaching Complex","Midlevel Basement",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/054STC_MBFLR.pdf,downloaded,pdfs/054STC_MBFLR.pdf
+STC,"Science Teaching Complex","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/054STC_01FLR.pdf,downloaded,pdfs/054STC_01FLR.pdf
+STC,"Science Teaching Complex","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/054STC_02FLR.pdf,downloaded,pdfs/054STC_02FLR.pdf
+STC,"Science Teaching Complex","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/054STC_03FLR.pdf,downloaded,pdfs/054STC_03FLR.pdf
+STC,"Science Teaching Complex","4th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/054STC_04FLR.pdf,downloaded,pdfs/054STC_04FLR.pdf
+STC,"Science Teaching Complex","5th Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/054STC_05FLR.pdf,downloaded,pdfs/054STC_05FLR.pdf
+TC,"William M. Tatham Centre for Co-operative Education & Career Action","Basement",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/045TC_B1FLR.pdf,downloaded,pdfs/045TC_B1FLR.pdf
+TC,"William M. Tatham Centre for Co-operative Education & Career Action","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/045TC_01FLR.pdf,downloaded,pdfs/045TC_01FLR.pdf
+TC,"William M. Tatham Centre for Co-operative Education & Career Action","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/045TC_02FLR.pdf,downloaded,pdfs/045TC_02FLR.pdf
+TC,"William M. Tatham Centre for Co-operative Education & Career Action","3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/045TC_03FLR.pdf,downloaded,pdfs/045TC_03FLR.pdf
+TH,"Tutors&#039; Houses","Basement",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/021TH_B1FLR.pdf,not attempted (restricted),
+TH,"Tutors&#039; Houses","1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/021TH_01FLR.pdf,not attempted (restricted),
+TH,"Tutors&#039; Houses","2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/021TH_02FLR.pdf,not attempted (restricted),
+TJB,"Toby Jenkins Applied Health Research Building","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/061TJB_01FLR.pdf,downloaded,pdfs/061TJB_01FLR.pdf
+TJB,"Toby Jenkins Applied Health Research Building","2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/061TJB_02FLR.pdf,downloaded,pdfs/061TJB_02FLR.pdf
+UC,"University Club","Basement",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/027UC_B1FLR.pdf,downloaded,pdfs/027UC_B1FLR.pdf
+UC,"University Club","1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/027UC_01FLR.pdf,downloaded,pdfs/027UC_01FLR.pdf
+UWP,"University of Waterloo Place","Beck Hall 1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_BECK_01FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Beck Hall 2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_BECK_02FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Beck Hall 3rd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_BECK_03FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Beck Hall 4th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_BECK_04FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Beck Hall 5th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_BECK_05FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Beck Hall 6th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_BECK_06FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Beck Hall 7th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_BECK_07FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Beck Hall 8th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_BECK_08FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Beck Hall 9th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_BECK_09FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Beck Hall 10th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_BECK_10FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Beck Hall 11th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_BECK_11FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Beck Hall 12th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_BECK_12FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Beck Hall 13th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_BECK_13FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Beck Hall 14th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_BECK_14FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Commons 1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/026UWP_COMMONS_01FLR.pdf,removed (residence - treated as restricted),
+UWP,"University of Waterloo Place","Eby Hall Basement",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_EBY_B1FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Eby Hall 1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_EBY_01FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Eby Hall 2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_EBY_02FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Eby Hall 3rd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_EBY_03FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Eby Hall 4th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_EBY_04FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Eby Hall 5th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_EBY_05FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Eby Hall 6th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_EBY_06FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Eby Hall 7th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_EBY_07FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Eby Hall 8th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_EBY_08FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Eby Hall 9th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_EBY_09FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Eby Hall 10th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_EBY_10FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Eby Hall 11th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_EBY_11FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Eby Hall 12th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_EBY_12FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Eby Hall 13th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_EBY_13FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Eby Hall 14th Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_EBY_14FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Waterloo Court 1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_WATERLOO_01FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Waterloo Court 2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_WATERLOO_02FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Waterloo Court 3rd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_WATERLOO_03FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Wellesley Court Basement",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_WELLESLEY_B1FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Wellesley Court 1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_WELLESLEY_01FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Wellesley Court 2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_WELLESLEY_02FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Wellesley Court 3rd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_WELLESLEY_03FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Wilmot Court Basement",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_WILMOT_B1FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Wilmot Court 1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_WILMOT_01FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Wilmot Court 2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_WILMOT_02FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Wilmot Court 3rd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_WILMOT_03FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Woolwich Court 1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_WOOLWICH_01FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Woolwich Court 2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_WOOLWICH_02FLR.pdf,not attempted (restricted),
+UWP,"University of Waterloo Place","Woolwich Court 3rd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/026UWP_WOOLWICH_03FLR.pdf,not attempted (restricted),
+V1,"Student Village 1","Central Complex Basement",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/020V1_CC_B1FLR.pdf,removed (residence - treated as restricted),
+V1,"Student Village 1","Central Complex 1st Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/020V1_CC_01FLR.pdf,removed (residence - treated as restricted),
+V1,"Student Village 1","Central Complex 2nd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/020V1_CC_02FLR.pdf,removed (residence - treated as restricted),
+V1,"Student Village 1","Central Complex 3rd Floor",sso,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/020V1_CC_03FLR.pdf,removed (residence - treated as restricted),
+V1,"Student Village 1","North - Houses 1,5,6 Basement",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/020V1_N156_B1FLR.pdf,not attempted (restricted),
+V1,"Student Village 1","North - Houses 2,3,4 Basement",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/020V1_N234_B1FLR.pdf,not attempted (restricted),
+V1,"Student Village 1","North - Houses 1,5,6 1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/020V1_N156_01FLR.pdf,not attempted (restricted),
+V1,"Student Village 1","North - Houses 2,3,4 1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/020V1_N234_01FLR.pdf,not attempted (restricted),
+V1,"Student Village 1","North - Houses 1,5,6 2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/020V1_N156_02FLR.pdf,not attempted (restricted),
+V1,"Student Village 1","North - Houses 2,3,4 2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/020V1_N234_02FLR.pdf,not attempted (restricted),
+V1,"Student Village 1","North - Houses 1,5,6 3rd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/020V1_N156_03FLR.pdf,not attempted (restricted),
+V1,"Student Village 1","North - Houses 2,3,4 3rd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/020V1_N234_03FLR.pdf,not attempted (restricted),
+V1,"Student Village 1","South - Houses 1,2,3,4 Basement",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/020V1_S1234_B1FLR.pdf,not attempted (restricted),
+V1,"Student Village 1","South - Houses 5,6,7,8 Basement",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/020V1_S5678_B1FLR.pdf,not attempted (restricted),
+V1,"Student Village 1","South - Houses 1,2,3,4 1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/020V1_S1234_01FLR.pdf,not attempted (restricted),
+V1,"Student Village 1","South - Houses 5,6,7,8 1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/020V1_S5678_01FLR.pdf,not attempted (restricted),
+V1,"Student Village 1","South - Houses 1,2,3,4 2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/020V1_S1234_02FLR.pdf,not attempted (restricted),
+V1,"Student Village 1","South - Houses 5,6,7,8 2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/020V1_S5678_02FLR.pdf,not attempted (restricted),
+V1,"Student Village 1","South - Houses 1,2,3,4 3rd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/020V1_S1234_03FLR.pdf,not attempted (restricted),
+V1,"Student Village 1","South - Houses 5,6,7,8 3rd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/020V1_S5678_03FLR.pdf,not attempted (restricted),
+V1,"Student Village 1","East - Houses 1,2,3 Basement",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/020V1_E123_B1FLR.pdf,not attempted (restricted),
+V1,"Student Village 1","East - Houses 4,5,6 Basement",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/020V1_E456_B1FLR.pdf,not attempted (restricted),
+V1,"Student Village 1","East - Houses 1,2,3 1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/020V1_E123_01FLR.pdf,not attempted (restricted),
+V1,"Student Village 1","East - Houses 4,5,6 1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/020V1_E456_01FLR.pdf,not attempted (restricted),
+V1,"Student Village 1","East - Houses 1,2,3 2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/020V1_E123_02FLR.pdf,not attempted (restricted),
+V1,"Student Village 1","East - Houses 4,5,6 2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/020V1_E456_02FLR.pdf,not attempted (restricted),
+V1,"Student Village 1","East - Houses 1,2,3 3rd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/020V1_E123_03FLR.pdf,not attempted (restricted),
+V1,"Student Village 1","East - Houses 4,5,6 3rd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/020V1_E456_03FLR.pdf,not attempted (restricted),
+V1,"Student Village 1","West - Houses 1,2,6 Basement",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/020V1_W126_B1FLR.pdf,not attempted (restricted),
+V1,"Student Village 1","West - Houses 3,4,5 Basement",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/020V1_W345_B1FLR.pdf,not attempted (restricted),
+V1,"Student Village 1","West - Houses 1,2,6 1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/020V1_W126_01FLR.pdf,not attempted (restricted),
+V1,"Student Village 1","West - Houses 3,4,5 1st Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/020V1_W345_01FLR.pdf,not attempted (restricted),
+V1,"Student Village 1","West - Houses 1,2,6 2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/020V1_W126_02FLR.pdf,not attempted (restricted),
+V1,"Student Village 1","West - Houses 3,4,5 2nd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/020V1_W345_02FLR.pdf,not attempted (restricted),
+V1,"Student Village 1","West - Houses 1,2,6 3rd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/020V1_W126_03FLR.pdf,not attempted (restricted),
+V1,"Student Village 1","West - Houses 3,4,5 3rd Floor",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/residences/020V1_W345_03FLR.pdf,not attempted (restricted),
+Roof Plans,"","ARC - School of Architecture",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/047ARC_RO.pdf,not attempted (restricted),
+Roof Plans,"","AL - Arts Lecture Hall",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/009AL_RO.pdf,not attempted (restricted),
+Roof Plans,"","AVR - AVRIL",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/072E10_RO.pdf,not attempted (restricted),
+Roof Plans,"","B1 - Biology 1",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/007B1_RO.pdf,not attempted (restricted),
+Roof Plans,"","B2 - Biology 2",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/013B2_RO.pdf,not attempted (restricted),
+Roof Plans,"","BAU - Bauer Warehouse",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/040BAU_RO.pdf,not attempted (restricted),
+Roof Plans,"","BMH - B.C. Matthews Hall",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/032BMH_RO.pdf,not attempted (restricted),
+Roof Plans,"","C2 - Chemistry 2",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/028C2_RO.pdf,not attempted (restricted),
+Roof Plans,"","CIF - Columbia Ice Fields",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/042CIF_RO.pdf,not attempted (restricted),
+Roof Plans,"","CMH - Claudette Millar Hall",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/068CMH_RO.pdf,not attempted (restricted),
+Roof Plans,"","COM - Commissary",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/015COM_RO.pdf,not attempted (restricted),
+Roof Plans,"","CPH - Carl A. Pollock Hall",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/029CPH_RO.pdf,not attempted (restricted),
+Roof Plans,"","DC - William G. Davis Computer Research Centre",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/037DC_RO.pdf,not attempted (restricted),
+Roof Plans,"","DMS - Digital Media Stratford",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/055DMS_RO.pdf,not attempted (restricted),
+Roof Plans,"","DWE - Douglas Wright Engineering",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/001DWE_RO.pdf,not attempted (restricted),
+Roof Plans,"","E2 - Engineering 2",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/002E2_RO.pdf,not attempted (restricted),
+Roof Plans,"","E3 - Engineering 3",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/003E3_RO.pdf,not attempted (restricted),
+Roof Plans,"","E5 - Engineering 5",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/053E5_RO.pdf,not attempted (restricted),
+Roof Plans,"","E6 - Engineering 6",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/060E6_RO.pdf,not attempted (restricted),
+Roof Plans,"","E7 - Engineering 7",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/067E7_RO.pdf,not attempted (restricted),
+Roof Plans,"","EC1 - East Campus 1",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/062EC1_RO.pdf,not attempted (restricted),
+Roof Plans,"","EC2 - East Campus 2",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/063EC2_RO.pdf,not attempted (restricted),
+Roof Plans,"","EC3 - East Campus 3",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/064EC3_RO.pdf,not attempted (restricted),
+Roof Plans,"","EC4 - East Campus 4",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/065EC4_RO.pdf,not attempted (restricted),
+Roof Plans,"","EC5 - East Campus 5",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/066EC5_RO.pdf,not attempted (restricted),
+Roof Plans,"","ECH - East Campus Hall",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/036ECH_RO.pdf,not attempted (restricted),
+Roof Plans,"","EIT - Centre for Environmental and Information Technology",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/039EIT_RO.pdf,not attempted (restricted),
+Roof Plans,"","ERC - Energy Research Centre",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/048ERC_RO.pdf,not attempted (restricted),
+Roof Plans,"","ESC - Earth Sciences &amp; Chemistry",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/006ESC_RO.pdf,not attempted (restricted),
+Roof Plans,"","EV1 - Environment 1",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/010EV1_RO.pdf,not attempted (restricted),
+Roof Plans,"","EV2 - Environment 2",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/034EV2_RO.pdf,not attempted (restricted),
+Roof Plans,"","EV3 - Envrionment 3",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/057EV3_RO.pdf,not attempted (restricted),
+Roof Plans,"","FED - Federation Hall",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/035FED_RO.pdf,not attempted (restricted),
+Roof Plans,"","GH - Graduate House",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/104GH_RO.pdf,not attempted (restricted),
+Roof Plans,"","GSC - General Services Complex",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/014GSC_RO.pdf,not attempted (restricted),
+Roof Plans,"","HH - J.G. Hagey Hall of the Humanities",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/024HH_RO.pdf,not attempted (restricted),
+Roof Plans,"","HS - Health Services",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/022HS_RO.pdf,not attempted (restricted),
+Roof Plans,"","IHB - Integrated Health Building",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/052IHB_RO.pdf,not attempted (restricted),
+Roof Plans,"","LIB - Dana Porter Library",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/008LIB_RO.pdf,not attempted (restricted),
+Roof Plans,"","M3 - Mathematics 3",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/056M3_RO.pdf,not attempted (restricted),
+Roof Plans,"","MC - Mathematics &amp; Computer",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/017MC_RO.pdf,not attempted (restricted),
+Roof Plans,"","MHR - Minota Hagey Residence",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/023MHR_RO.pdf,not attempted (restricted),
+Roof Plans,"","MKV - William Lyon Mackenzie King Village",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/044MKV_RO.pdf,not attempted (restricted),
+Roof Plans,"","ML - Modern Languages",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/005ML_RO.pdf,not attempted (restricted),
+Roof Plans,"","NH - Ira G. Needles Hall",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/031NH_RO.pdf,not attempted (restricted),
+Roof Plans,"","OPT - Optomentry",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/033OPT_RO.pdf,not attempted (restricted),
+Roof Plans,"","PAC - Physical Activities Complex",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/018PAC_RO.pdf,not attempted (restricted),
+Roof Plans,"","PAS - Psychology, Sociology &amp; Anthropology",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/030PAS_RO.pdf,not attempted (restricted),
+Roof Plans,"","PHR - School of Pharmacy",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/049PHR_RO.pdf,not attempted (restricted),
+Roof Plans,"","PHY - Physics",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/004PHY_RO.pdf,not attempted (restricted),
+Roof Plans,"","QNC - Quantum Nano Centre",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/050QNC_RO.pdf,not attempted (restricted),
+Roof Plans,"","RAC - Research Advancement Centre",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/051RAC_RO.pdf,not attempted (restricted),
+Roof Plans,"","RA2 - Research Advancement Centre 2",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/058RA2_RO.pdf,not attempted (restricted),
+Roof Plans,"","RCH - J.R. Coutts Engineering Lecture Hall",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/011RCH_RO.pdf,not attempted (restricted),
+Roof Plans,"","REV - Ron Eydt Village",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/025REV_RO.pdf,not attempted (restricted),
+Roof Plans,"","SCH - South Campus Hall",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/016SCH_RO.pdf,not attempted (restricted),
+Roof Plans,"","SLC - Student Life Centre",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/019SLC_RO.pdf,not attempted (restricted),
+Roof Plans,"","STC - Science Teaching Complex",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/054STC_RO.pdf,not attempted (restricted),
+Roof Plans,"","TC - William M. Tatham Centre for Co-operative Education &amp; Career Action",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/045TC_RO.pdf,not attempted (restricted),
+Roof Plans,"","TH - Tutors' Houses",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/021TH_RO.pdf,not attempted (restricted),
+Roof Plans,"","TJB - Toby Jenkins Applied Health Research Building",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/061TJB_RO.pdf,not attempted (restricted),
+Roof Plans,"","UC - University Club",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/027UC_RO.pdf,not attempted (restricted),
+Roof Plans,"","UWP - University of Waterloo Place",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/026UWP_RO.pdf,not attempted (restricted),
+Roof Plans,"","Village 1 - North 1",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/020V1N1_RO.pdf,not attempted (restricted),
+Roof Plans,"","Village 1 - North 2",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/020V1N2_RO.pdf,not attempted (restricted),
+Roof Plans,"","Village 1 - North 3",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/020V1N3_RO.pdf,not attempted (restricted),
+Roof Plans,"","Village 1 - North 4",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/020V1N4_RO.pdf,not attempted (restricted),
+Roof Plans,"","Village 1 - North 5",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/020V1N5_RO.pdf,not attempted (restricted),
+Roof Plans,"","Village 1 - North 6",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/020V1N6_RO.pdf,not attempted (restricted),
+Roof Plans,"","Village 1 - South 1",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/020V1S1_RO.pdf,not attempted (restricted),
+Roof Plans,"","Village 1 - South 2",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/020V1S2_RO.pdf,not attempted (restricted),
+Roof Plans,"","Village 1 - South 3",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/020V1S3_RO.pdf,not attempted (restricted),
+Roof Plans,"","Village 1 - South 4",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/020V1S4_RO.pdf,not attempted (restricted),
+Roof Plans,"","Village 1 - South 5",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/020V1S5_RO.pdf,not attempted (restricted),
+Roof Plans,"","Village 1 - South 6",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/020V1S6_RO.pdf,not attempted (restricted),
+Roof Plans,"","Village 1 - South 7",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/020V1S7_RO.pdf,not attempted (restricted),
+Roof Plans,"","Village 1 - East 1",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/020V1E1_RO.pdf,not attempted (restricted),
+Roof Plans,"","Village 1 - East 2",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/020V1E2_RO.pdf,not attempted (restricted),
+Roof Plans,"","Village 1 - East 3",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/020V1E3_RO.pdf,not attempted (restricted),
+Roof Plans,"","Village 1 - East 4",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/020V1E4_RO.pdf,not attempted (restricted),
+Roof Plans,"","Village 1 - East 5",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/020V1E5_RO.pdf,not attempted (restricted),
+Roof Plans,"","Village 1 - East 6",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/020V1E6_RO.pdf,not attempted (restricted),
+Roof Plans,"","Village 1 - West 1",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/020V1W1_RO.pdf,not attempted (restricted),
+Roof Plans,"","Village 1 - West 2",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/020V1W2_RO.pdf,not attempted (restricted),
+Roof Plans,"","Village 1 - West 3",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/020V1W3_RO.pdf,not attempted (restricted),
+Roof Plans,"","Village 1 - West 4",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/020V1W4_RO.pdf,not attempted (restricted),
+Roof Plans,"","Village 1 - West 5",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/020V1W5_RO.pdf,not attempted (restricted),
+Roof Plans,"","Village 1 - West 6",restricted,https://plantops.uwaterloo.ca/floor_plans/pdf_drawings/restricted/roof_plans/020V1W6_RO.pdf,not attempted (restricted),
