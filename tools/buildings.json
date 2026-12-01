@@ -1,0 +1,205 @@
+{
+ "E7": {
+  "code": "E7",
+  "name": "Engineering 7 (Pearl Sullivan)",
+  "crop": [
+   130,
+   70,
+   1050,
+   496
+  ],
+  "floors": [
+   {
+    "id": "1",
+    "name": "Floor 1",
+    "file": "067E7_01FLR.pdf",
+    "routable": true
+   },
+   {
+    "id": "2",
+    "name": "Floor 2",
+    "file": "067E7_02FLR.pdf",
+    "routable": true
+   },
+   {
+    "id": "3",
+    "name": "Floor 3",
+    "file": "067E7_03FLR.pdf",
+    "routable": true
+   },
+   {
+    "id": "4",
+    "name": "Floor 4",
+    "file": "067E7_04FLR.pdf",
+    "routable": true
+   },
+   {
+    "id": "5",
+    "name": "Floor 5",
+    "file": "067E7_05FLR.pdf",
+    "routable": true
+   },
+   {
+    "id": "6",
+    "name": "Floor 6",
+    "file": "067E7_06FLR.pdf",
+    "routable": true
+   },
+   {
+    "id": "7",
+    "name": "Floor 7",
+    "file": "067E7_07FLR.pdf",
+    "routable": true
+   }
+  ],
+  "geo": [
+   [
+    160,
+    97.5,
+    -80.539582,
+    43.473379
+   ],
+   [
+    1017.5,
+    97.5,
+    -80.539057,
+    43.472649
+   ]
+  ],
+  "entrances": [
+   {
+    "f": "1",
+    "x": 577,
+    "y": 158,
+    "name": "the main entrance"
+   },
+   {
+    "f": "1",
+    "x": 240,
+    "y": 420,
+    "name": "the west entrance"
+   },
+   {
+    "f": "1",
+    "x": 830,
+    "y": 412,
+    "name": "the east entrance"
+   }
+  ],
+  "links": [
+   {
+    "id": "e5-e7-2",
+    "f": "2",
+    "x": 580,
+    "y": 488,
+    "to": "E5",
+    "name": "the doors to Engineering 5"
+   }
+  ]
+ },
+ "E5": {
+  "code": "E5",
+  "name": "Engineering 5",
+  "crop": [
+   50,
+   95,
+   1050,
+   385
+  ],
+  "geo": [
+   [
+    200,
+    130,
+    -80.5401095,
+    43.4732493
+   ],
+   [
+    1000,
+    130,
+    -80.5396197,
+    43.4725682
+   ]
+  ],
+  "floors": [
+   {
+    "id": "1",
+    "name": "Floor 1",
+    "file": "053E5_01FLR.pdf",
+    "routable": true
+   },
+   {
+    "id": "2",
+    "name": "Floor 2",
+    "file": "053E5_02FLR.pdf",
+    "routable": true
+   },
+   {
+    "id": "3",
+    "name": "Floor 3",
+    "file": "053E5_03FLR.pdf",
+    "routable": true
+   },
+   {
+    "id": "4",
+    "name": "Floor 4",
+    "file": "053E5_04FLR.pdf",
+    "routable": true
+   },
+   {
+    "id": "5",
+    "name": "Floor 5",
+    "file": "053E5_05FLR.pdf",
+    "routable": true,
+    "wallWidths": [
+     0.24,
+     0.42,
+     0.54
+    ]
+   },
+   {
+    "id": "6",
+    "name": "Floor 6",
+    "file": "053E5_06FLR.pdf",
+    "routable": true,
+    "wallWidths": [
+     0.24,
+     0.42,
+     0.54
+    ]
+   }
+  ],
+  "links": [
+   {
+    "id": "e5-e7-2",
+    "f": "2",
+    "x": 687,
+    "y": 150,
+    "to": "E7",
+    "name": "the doors to Engineering 7"
+   }
+  ],
+  "ref": "2"
+ },
+ "M3": {
+  "code": "M3",
+  "name": "Mathematics 3",
+  "ocr": true,
+  "ref": "4",
+  "up": 55
+ },
+ "STC": {
+  "code": "STC",
+  "name": "Science Teaching Complex",
+  "ocr": true,
+  "ref": "2",
+  "up": 340
+ },
+ "SLC": {
+  "code": "SLC",
+  "name": "Student Life Centre",
+  "ocr": true,
+  "ref": "1",
+  "up": 90,
+  "walls": "filled"
+ }
+}
