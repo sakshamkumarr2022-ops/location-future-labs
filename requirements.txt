@@ -1,0 +1,5 @@
+# only the hosted server needs these; running locally needs none
+google-cloud-firestore>=2.16
+google-cloud-bigquery>=3.0
+google-auth>=2.29
+requests>=2.31

@@ -1,0 +1,22 @@
+# Keep the upload to what the container needs.
+# Every entry starts with "/" so it only matches at the top of the project: a bare "data" also
+# matched app/data, which left the hosted app with no Buildings.
+/.git
+/.gitignore
+/.claude
+/.scratch
+/.env
+/data
+/demo
+/docs
+/floor-plans
+/tools/bin
+/tools/osm-buildings.json
+/tools/prepare.py
+/tools/ocr.swift
+/tools/buildings.json
+/*.md
+/hosting-empty
+/firebase.json
+/deploy-webapp.sh
+/*.mp4

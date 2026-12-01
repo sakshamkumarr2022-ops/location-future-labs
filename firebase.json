@@ -1,0 +1,49 @@
+{
+  "hosting": [
+    {
+      "site": "wayin-futurelabs",
+      "public": "hosting-empty",
+      "rewrites": [
+        { "source": "**", "run": { "serviceId": "wayin-futurelabs", "region": "northamerica-northeast2" } }
+      ]
+    },
+    {
+      "target": "wayin-app",
+      "public": "app",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "headers": [
+        {
+          "source": "/data/**",
+          "headers": [
+            { "key": "Cache-Control", "value": "public, max-age=86400" }
+          ]
+        },
+        {
+          "source": "**/*.@(png|jpg|jpeg|svg|webp)",
+          "headers": [
+            { "key": "Cache-Control", "value": "public, max-age=86400" }
+          ]
+        },
+        {
+          "source": "/@(index.html|app.js|style.css|route.js|pdr.js|chat.js|feedback.js|report.js|support.js|grid-worker.js)",
+          "headers": [
+            { "key": "Cache-Control", "value": "no-cache" }
+          ]
+        },
+        {
+          "source": "/",
+          "headers": [
+            { "key": "Cache-Control", "value": "no-cache" }
+          ]
+        }
+      ],
+      "rewrites": [
+        { "source": "/api/**", "run": { "serviceId": "wayin-futurelabs", "region": "northamerica-northeast2" } }
+      ]
+    }
+  ]
+}

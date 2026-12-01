@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "orbital-science-512118-i8"
+  },
+  "targets": {
+    "orbital-science-512118-i8": {
+      "hosting": {
+        "wayin-app": [
+          "wayin-app"
+        ]
+      }
+    }
+  }
+}

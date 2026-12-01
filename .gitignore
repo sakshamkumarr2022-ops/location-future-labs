@@ -1,0 +1,19 @@
+# secrets and local builds
+.env
+tools/bin/
+
+# original Plant Operations PDFs: not redistributed (the prepared data in app/data is kept so the app runs)
+floor-plans/pdfs/
+floor-plans/*.pdf
+
+# local assistant tooling and OS files
+.claude/
+.DS_Store
+__pycache__/
+
+# local Test Session records
+/data/
+.scratch/
+*.log
+.firebase/
+/*.mp4
